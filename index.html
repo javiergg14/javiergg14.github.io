@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,10 +33,11 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#work"><span class="cp">01</span>Work</a>
-        <a href="#shots" class="hide-sm"><span class="cp">02</span>Shots</a>
-        <a href="#models" class="hide-sm"><span class="cp">03</span>3D</a>
+        <a href="#models" class="hide-sm"><span class="cp">02</span>3D</a>
+        <a href="#shots" class="hide-sm"><span class="cp">03</span>Shots</a>
         <a href="#about"><span class="cp">04</span>About</a>
-        <a href="#contact" class="hide-sm"><span class="cp">05</span>Contact</a>
+        <a href="#ai" class="hide-sm"><span class="cp">05</span>AI</a>
+        <a href="#contact" class="hide-sm"><span class="cp">06</span>Contact</a>
         <a class="nav-cv" href="assets/Javier-Gomez-CV.pdf" download>CV</a>
       </nav>
     </div>
@@ -46,21 +47,9 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Portfolio · 2026</p>
-          <h1 id="hero-title">Javier Gómez <span class="role">Level Designer</span></h1>
-          <p class="hero-lede">I design 3D levels and place the cameras that show&nbsp;them.</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#work">See the levels <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="btn btn-line" href="assets/Javier-Gomez-CV.pdf" download>Download CV</a>
-          </div>
-          <p class="status">Open to level design roles</p>
-        </div>
-
-        <figure class="plan" aria-labelledby="plan-cap">
-          <svg viewBox="0 0 520 440" role="img" aria-labelledby="plan-title">
-            <title id="plan-title">Top-down sketch of a level: four rooms joined by corridors, with the player's route from start to goal and two camera positions.</title>
+            <figure class="plan plan-bg" aria-hidden="true">
+          <svg viewBox="0 0 520 440">
+            
             <defs>
               <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="6" stroke="#191917" stroke-width="1" opacity=".35"/>
@@ -147,8 +136,28 @@
               <text class="dim-text" x="88" y="0">0 — 10 M</text>
             </g>
           </svg>
-          <figcaption id="plan-cap"><span class="label">Fig. 00 · Sample plan</span><span class="label todo">Replace with a real map</span></figcaption>
         </figure>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio · 2026</p>
+          <h1 id="hero-title">Javier Gómez <span class="role">Level Designer</span></h1>
+          <p class="hero-lede">I design 3D levels and place the cameras that show&nbsp;them.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#work">See the levels <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-line" href="assets/Javier-Gomez-CV.pdf" download>Download CV</a>
+          </div>
+          <p class="status">Open to level design roles · <a href="mailto:javigg011205@gmail.com">javigg011205@gmail.com</a></p>
+        </div>
+
+        <a class="featured" href="work/project-01.html">
+          <span class="featured-label label">Featured level</span>
+          <div class="ph ph-video"><span>VIDEO · 16:9 · 15–20 s loop of your best level</span></div>
+          <span class="featured-body">
+            <span class="featured-title"><span class="todo">Project One</span></span>
+            <span class="featured-meta label"><span class="todo">Level designer · Level 1 · ~30 people</span></span>
+          </span>
+          <span class="featured-cta">See how I built it <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
@@ -163,7 +172,7 @@
 
         <div class="work-list">
 
-          <article class="project" aria-labelledby="p1-title">
+          <article class="project is-flipped" aria-labelledby="p1-title">
             <a class="project-media" href="work/project-01.html" tabindex="-1" aria-hidden="true">
               <div class="ph ph-video"><span>VIDEO · 16:9 · 15–20 s loop of the level's best moment</span></div>
             </a>
@@ -191,7 +200,7 @@
             </div>
           </article>
 
-          <article class="project is-flipped" aria-labelledby="p2-title">
+          <article class="project" aria-labelledby="p2-title">
             <a class="project-media" href="work/project-02.html" tabindex="-1" aria-hidden="true">
               <div class="ph ph-alt" style="--ratio: 4 / 3"><span>IMG · 4:3 · Cover shot or top-down map</span></div>
             </a>
@@ -217,11 +226,50 @@
       </div>
     </section>
 
+
+
+    <!-- ============ 3D ============ -->
+    <section class="section" id="models" aria-labelledby="models-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="cp">CP 02</span>
+          <h2 id="models-title">Environments in 3D</h2>
+          <p><span class="todo">Walk around the spaces yourself. This one is a sample blockout until your own model is in.</span></p>
+        </header>
+        <div class="model-row">
+          <div class="viewer" data-viewer data-src="" data-cursor="Drag">
+            <div class="viewer-stage">
+              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>3D · GLB model of an environment. Put the file in assets/models/ and set data-src</span></div>
+            </div>
+            <div class="viewer-bar" role="toolbar" aria-label="3D view controls">
+              <button type="button" data-action="rotate" aria-pressed="true">Auto-rotate</button>
+              <button type="button" data-action="wire" aria-pressed="false">Wireframe</button>
+              <button type="button" data-action="top">Top view</button>
+              <button type="button" data-action="reset">Reset</button>
+              <button type="button" data-action="full">Full screen</button>
+            </div>
+            <p class="viewer-help label"><span class="viewer-status" aria-live="polite"></span><span>Drag to orbit · Right-drag to pan · Click, then scroll to zoom</span></p>
+          </div>
+          <div class="model-info">
+            <span class="label">Model 01</span>
+            <h3 class="todo">[Environment name]</h3>
+            <p><span class="todo">Two sentences: what this space is for and what to look at while you orbit it.</span></p>
+            <dl class="meta">
+              <div><dt>Project</dt><dd class="todo">[Project]</dd></div>
+              <div><dt>Built in</dt><dd class="todo">[Engine / tool]</dd></div>
+              <div><dt>Size</dt><dd class="todo">[e.g. 60 × 40 m]</dd></div>
+              <div><dt>Stage</dt><dd class="todo">[Blockout / Final]</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SHOTS ============ -->
     <section class="section" id="shots" aria-labelledby="shots-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="cp">CP 02</span>
+          <span class="cp">CP 03</span>
           <h2 id="shots-title">Shots</h2>
           <p><span class="todo">Environments and camera placement. Hover a shot to see how it is framed.</span></p>
         </header>
@@ -266,43 +314,6 @@
       </div>
     </section>
 
-    <!-- ============ 3D ============ -->
-    <section class="section" id="models" aria-labelledby="models-title">
-      <div class="wrap">
-        <header class="section-head">
-          <span class="cp">CP 03</span>
-          <h2 id="models-title">Environments in 3D</h2>
-          <p><span class="todo">Walk around the spaces yourself. This one is a sample blockout until your own model is in.</span></p>
-        </header>
-        <div class="model-row">
-          <div class="viewer" data-viewer data-src="" data-cursor="Drag">
-            <div class="viewer-stage">
-              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>3D · GLB model of an environment. Put the file in assets/models/ and set data-src</span></div>
-            </div>
-            <div class="viewer-bar" role="toolbar" aria-label="3D view controls">
-              <button type="button" data-action="rotate" aria-pressed="true">Auto-rotate</button>
-              <button type="button" data-action="wire" aria-pressed="false">Wireframe</button>
-              <button type="button" data-action="top">Top view</button>
-              <button type="button" data-action="reset">Reset</button>
-              <button type="button" data-action="full">Full screen</button>
-            </div>
-            <p class="viewer-help label"><span class="viewer-status" aria-live="polite"></span><span>Drag to orbit · Right-drag to pan · Click, then scroll to zoom</span></p>
-          </div>
-          <div class="model-info">
-            <span class="label">Model 01</span>
-            <h3 class="todo">[Environment name]</h3>
-            <p><span class="todo">Two sentences: what this space is for and what to look at while you orbit it.</span></p>
-            <dl class="meta">
-              <div><dt>Project</dt><dd class="todo">[Project]</dd></div>
-              <div><dt>Built in</dt><dd class="todo">[Engine / tool]</dd></div>
-              <div><dt>Size</dt><dd class="todo">[e.g. 60 × 40 m]</dd></div>
-              <div><dt>Stage</dt><dd class="todo">[Blockout / Final]</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
@@ -322,7 +333,7 @@
             <dl class="toolbox">
               <div><dt class="label">Design</dt><dd>Level design · Puzzles · Camera placement · 3D environments</dd></div>
               <div><dt class="label">Scripting</dt><dd>Blueprints · C# · C++</dd></div>
-              <div><dt class="label">AI</dt><dd>I use it to brainstorm ideas and to build the projects I design.</dd></div>
+              <div><dt class="label">AI</dt><dd>Brainstorming · Prototyping · Scripting help</dd></div>
               <div><dt class="label">Team</dt><dd>Team organization · Group leadership · Training &amp; coaching</dd></div>
             </dl>
           </div>
@@ -337,11 +348,46 @@
         </div>
     </section>
 
+    <!-- ============ AI ============ -->
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="cp">CP 05</span>
+          <h2 id="ai-title">How I use AI</h2>
+          <p>I use AI to have more ideas on the table and to get what I design into the engine sooner. The design decisions are mine.</p>
+        </header>
+        <div class="ai-grid">
+          <ol class="ai-uses">
+            <li>
+              <span class="label">01 · Brainstorming</span>
+              <h3>More options before I sketch</h3>
+              <p>I ask for variations of a puzzle, an encounter or a route so I have more options before I draw the level. Then I choose, draw and test them in a blockout myself.</p>
+            </li>
+            <li>
+              <span class="label">02 · Building</span>
+              <h3>Getting the design playable</h3>
+              <p>I use it to help me write scripts and Blueprints so a mechanic or a level I designed is playable sooner, and I can start playtesting it.</p>
+            </li>
+          </ol>
+          <div class="boxed ai-rules">
+            <span class="label">Ground rules</span>
+            <ul>
+              <li><span class="todo">Players test every idea before it stays in a level.</span></li>
+              <li><span class="todo">I don't put generated art in my levels.</span></li>
+              <li><span class="todo">I follow the AI rules of each studio and team.</span></li>
+              <li><span class="todo">If I used AI on something, I say so.</span></li>
+            </ul>
+            <p class="ai-tools label"><span class="todo">Tools: [the AI tools you use]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="cp">CP 05</span>
+          <span class="cp">CP 06</span>
           <h2 id="contact-title">Contact</h2>
         </header>
         <div class="contact">
@@ -367,6 +413,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
