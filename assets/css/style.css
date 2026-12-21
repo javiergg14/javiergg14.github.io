@@ -349,6 +349,35 @@ a:hover { color: var(--path-text); }
   .toolbox > div { grid-template-columns: 1fr; gap: 4px; }
 }
 
+/* ---------- Toolkit carousel ---------- */
+.toolkit { margin-top: clamp(56px, 7vw, 96px); }
+.toolkit-title { color: var(--ink-3); max-width: var(--wrap); margin: 0 auto 16px; padding: 0 var(--gutter); }
+.marquee {
+  display: flex; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-group {
+  list-style: none; display: flex; flex-shrink: 0; min-width: 100%;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-group, .marquee:focus-within .marquee-group { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.tk { display: flex; align-items: center; gap: 12px; padding: 18px 28px; border-right: 1px solid var(--line); white-space: nowrap; }
+.tk-ico { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); flex-shrink: 0; }
+.tk-ico svg { width: 26px; height: 26px; }
+.tk-txt { width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid var(--ink); font-family: var(--font-mono); font-size: .72rem; font-weight: 700; }
+.tk:hover .tk-ico { color: var(--path); }
+.tk:hover .tk-txt { border-color: var(--path); color: var(--path-text); }
+.tk-body { display: flex; flex-direction: column; line-height: 1.25; }
+.tk-name { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; }
+.tk-use { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-group { animation: none; }
+  .marquee-group[aria-hidden] { display: none; }
+}
+
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
 .contact-big {
