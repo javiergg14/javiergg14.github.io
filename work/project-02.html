@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Two · Javier Gómez, Level Designer</title>
+  <meta name="description" content="Level design breakdown of Project Two: map, blockout, pacing, cameras and playtests.">
+  <meta name="theme-color" content="#F1EEE6">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Project Two · Level design breakdown">
+  <meta property="og:description" content="Map, blockout, pacing, cameras and playtests.">
+  <meta property="og:url" content="https://javiergg14.github.io/work/project-02.html">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">Javier Gómez</span>
+        <span class="brand-role">Level Designer</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="hide-sm">Contact</a>
+        <a class="nav-cv" href="../assets/Javier-Gomez-CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All levels</a>
+        <div class="cs-title-row">
+          <div>
+            <p class="label" style="color:var(--path-text);margin-bottom:16px">Level 02 · Breakdown</p>
+            <h1><span class="todo">Project Two</span></h1>
+            <p class="cs-lede"><span class="todo">One or two sentences: the game, the level you made, and the single idea the level is built around.</span></p>
+          </div>
+          <dl class="spec" aria-label="Project details">
+            <span class="spec-title">Title block</span>
+            <div><dt>Role</dt><dd class="todo">[Role]</dd></div>
+            <div><dt>Team</dt><dd class="todo">[Studio name] · ~16 people</dd></div>
+            <div><dt>Duration</dt><dd class="todo">[N] weeks</dd></div>
+            <div><dt>Engine</dt><dd class="todo">[Engine] · [Scripting]</dd></div>
+            <div><dt>Genre</dt><dd class="todo">[Genre]</dd></div>
+            <div><dt>Play</dt><dd><a href="#" class="todo">itch.io ↗</a></dd></div>
+          </dl>
+        </div>
+        <figure class="cs-cover">
+          <div class="ph ph-video" style="--ratio: 21 / 9"><span>VIDEO · 21:9 · Level walkthrough, 1–2 min, no music over your voice notes</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap cs-layout">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">Route</span>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#map">Map</a></li>
+          <li><a href="#blockout">Blockout</a></li>
+          <li><a href="#pacing">Pacing</a></li>
+          <li><a href="#cameras">Cameras</a></li>
+          <li><a href="#iteration">Playtests</a></li>
+          <li><a href="#result">Final level</a></li>
+          <li><a href="#takeaways">Takeaways</a></li>
+        </ol>
+      </aside>
+
+      <article>
+        <!-- 01 -->
+        <section class="cs-section" id="overview" aria-labelledby="h-overview" style="padding-top:0">
+          <span class="cp">01 · Overview</span>
+          <h2 id="h-overview">The goal of the level</h2>
+          <div class="prose">
+            <p><span class="todo">What the level has to do inside the game: teach a mechanic, introduce a place, test the player. Two or three short sentences.</span></p>
+          </div>
+          <div class="two-col">
+            <div class="boxed">
+              <span class="label">Constraints</span>
+              <ul>
+                <li><span class="todo">[e.g. 10–15 minutes of play]</span></li>
+                <li><span class="todo">[e.g. only two masks unlocked]</span></li>
+                <li><span class="todo">[e.g. fixed camera, no player control]</span></li>
+              </ul>
+            </div>
+            <div class="boxed">
+              <span class="label">What I owned</span>
+              <ul>
+                <li><span class="todo">[Layout and zone distribution]</span></li>
+                <li><span class="todo">[Puzzle design]</span></li>
+                <li><span class="todo">[Camera placement]</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="cs-section" id="map" aria-labelledby="h-map">
+          <span class="cp">02 · Map</span>
+          <h2 id="h-map">Layout and wayfinding</h2>
+          <div class="prose">
+            <p><span class="todo">How the player moves through the space and how they know where to go: landmarks, light, sight lines.</span></p>
+          </div>
+          <div class="map" data-map>
+            <div class="map-canvas">
+              <div class="ph" style="--ratio: 4 / 3"><span>IMG · 4:3 · Top-down map of the level, clean and labelled</span></div>
+              <button class="pin" type="button" style="--x:18%;--y:78%" aria-label="Note 1">1</button>
+              <button class="pin" type="button" style="--x:36%;--y:40%" aria-label="Note 2">2</button>
+              <button class="pin" type="button" style="--x:66%;--y:24%" aria-label="Note 3">3</button>
+              <button class="pin" type="button" style="--x:80%;--y:70%" aria-label="Note 4">4</button>
+            </div>
+            <ol class="map-notes">
+              <li><div><strong class="todo">[Place name]</strong><p class="todo">Why it is here and what the player learns.</p></div></li>
+              <li><div><strong class="todo">[Place name]</strong><p class="todo">The landmark that pulls the player forward.</p></div></li>
+              <li><div><strong class="todo">[Place name]</strong><p class="todo">The puzzle and how the space hints at the answer.</p></div></li>
+              <li><div><strong class="todo">[Place name]</strong><p class="todo">The payoff, and the shortcut back.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="cs-section" id="blockout" aria-labelledby="h-blockout">
+          <span class="cp">03 · Blockout</span>
+          <h2 id="h-blockout">From grey boxes to the final level</h2>
+          <div class="prose">
+            <p><span class="todo">What the blockout proved before art came in, and what you kept or changed. Drag the line to compare.</span></p>
+          </div>
+          <figure>
+            <div class="compare" data-cursor="Drag">
+              <div class="layer"><div class="ph"><span>IMG · 16:9 · Blockout, same camera</span></div></div>
+              <div class="layer layer-after"><div class="ph ph-alt"><span style="margin-left:auto">IMG · 16:9 · Final, same camera</span></div></div>
+              <span class="compare-tag left">Blockout</span>
+              <span class="compare-tag right">Final</span>
+              <div class="compare-handle" aria-hidden="true"></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Move the divider between the blockout and the final version">
+            </div>
+            <figcaption class="caption"><span class="label">Fig. 03</span><span class="todo">[What changed between the two versions]</span></figcaption>
+          </figure>
+
+          <h3>Process</h3>
+          <div class="shots" style="margin-top:12px">
+            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Paper map</span></div><figcaption class="caption"><span class="label">A</span>Sketch</figcaption></figure>
+            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Blockout v1</span></div><figcaption class="caption"><span class="label">B</span>First pass</figcaption></figure>
+            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Blockout v2</span></div><figcaption class="caption"><span class="label">C</span>After playtest</figcaption></figure>
+            <figure class="shot" style="grid-column:span 3"><div class="ph ph-alt" style="--ratio:1"><span>Final</span></div><figcaption class="caption"><span class="label">D</span>Shipped</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="cs-section" id="pacing" aria-labelledby="h-pacing">
+          <span class="cp">04 · Pacing</span>
+          <h2 id="h-pacing">Beat by beat</h2>
+          <div class="prose">
+            <p><span class="todo">How tension rises and drops along the level. Edit the numbers in the list and the chart redraws itself.</span></p>
+          </div>
+          <div class="beats-chart" data-beats="beats-p2"></div>
+          <ol class="beats-list" id="beats-p2">
+            <li data-intensity="2"><span class="kind">Explore</span><strong class="todo">[Arrival]</strong><p class="todo">Short description.</p></li>
+            <li data-intensity="4"><span class="kind">Puzzle</span><strong class="todo">[First puzzle]</strong><p class="todo">Short description.</p></li>
+            <li data-intensity="7"><span class="kind">Combat</span><strong class="todo">[Ambush]</strong><p class="todo">Short description.</p></li>
+            <li data-intensity="3"><span class="kind">Rest</span><strong class="todo">[Viewpoint]</strong><p class="todo">Short description.</p></li>
+            <li data-intensity="6"><span class="kind">Puzzle</span><strong class="todo">[Main puzzle]</strong><p class="todo">Short description.</p></li>
+            <li data-intensity="9"><span class="kind">Climax</span><strong class="todo">[Final fight]</strong><p class="todo">Short description.</p></li>
+          </ol>
+        </section>
+
+        <!-- 05 -->
+        <section class="cs-section" id="cameras" aria-labelledby="h-cameras">
+          <span class="cp">05 · Cameras</span>
+          <h2 id="h-cameras">Where the camera stands, and why</h2>
+          <div class="prose">
+            <p><span class="todo">What each camera has to show the player, and the rule you followed to place them.</span></p>
+          </div>
+          <div class="shots">
+            <figure class="shot" style="grid-column:span 6">
+              <div class="viewfinder" tabindex="0" data-cursor="Frame"><span class="rec">CAM 01</span><div class="ph"><span>IMG · 16:9 · In-game shot</span></div></div>
+              <figcaption class="caption"><span class="label">Intent</span><span class="todo">[Reveal the goal before the player can reach it]</span></figcaption>
+            </figure>
+            <figure class="shot" style="grid-column:span 6">
+              <div class="ph ph-alt"><span>IMG · 16:9 · Same spot in the editor, camera and frustum visible</span></div>
+              <figcaption class="caption"><span class="label">Setup</span><span class="todo">[Position, angle, focal length]</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="cs-section" id="iteration" aria-labelledby="h-iteration">
+          <span class="cp">06 · Playtests</span>
+          <h2 id="h-iteration">What playtests changed</h2>
+          <div class="prose">
+            <p><span class="todo">How many sessions, with whom, and what you measured.</span></p>
+          </div>
+          <div class="table-scroll">
+            <table class="log">
+              <thead><tr><th scope="col">Test</th><th scope="col">What happened</th><th scope="col">Why I think it happened</th><th scope="col">What I changed</th></tr></thead>
+              <tbody>
+                <tr><td data-th="Test">PT 01</td><td data-th="What happened" class="todo">[Players missed the exit]</td><td data-th="Why I think it happened" class="todo">[The door was out of frame]</td><td data-th="What I changed" class="todo">[Moved CAM 02, added a light]</td></tr>
+                <tr><td data-th="Test">PT 02</td><td data-th="What happened" class="todo">[Observation]</td><td data-th="Why I think it happened" class="todo">[Hypothesis]</td><td data-th="What I changed" class="todo">[Change]</td></tr>
+                <tr><td data-th="Test">PT 03</td><td data-th="What happened" class="todo">[Observation]</td><td data-th="Why I think it happened" class="todo">[Hypothesis]</td><td data-th="What I changed" class="todo">[Change]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="cs-section" id="result" aria-labelledby="h-result">
+          <span class="cp">07 · Final level</span>
+          <h2 id="h-result">The level as shipped</h2>
+          <div class="viewer" data-viewer data-src="" data-cursor="Drag">
+            <div class="viewer-stage">
+              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>3D · GLB model of the level. Put the file in assets/models/ and set data-src</span></div>
+            </div>
+            <div class="viewer-bar" role="toolbar" aria-label="3D view controls">
+              <button type="button" data-action="rotate" aria-pressed="true">Auto-rotate</button>
+              <button type="button" data-action="wire" aria-pressed="false">Wireframe</button>
+              <button type="button" data-action="top">Top view</button>
+              <button type="button" data-action="reset">Reset</button>
+              <button type="button" data-action="full">Full screen</button>
+            </div>
+            <p class="viewer-help label"><span class="viewer-status" aria-live="polite"></span><span>Drag to orbit · Right-drag to pan · Click, then scroll to zoom</span></p>
+          </div>
+          <div class="shots" style="margin-top:32px">
+            <figure class="shot is-wide"><div class="ph"><span>IMG · 16:9</span></div></figure>
+            <figure class="shot"><div class="ph ph-alt" style="--ratio: 4 / 5"><span>IMG · 4:5</span></div></figure>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="cs-section" id="takeaways" aria-labelledby="h-takeaways">
+          <span class="cp">08 · Takeaways</span>
+          <h2 id="h-takeaways">What I would do differently</h2>
+          <div class="prose">
+            <p><span class="todo">Two or three honest points. What worked, what did not, and what you would try next time.</span></p>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <div class="wrap">
+        <a href="project-01.html">
+          <span><span class="label">Next level</span><strong class="todo">Project One</strong></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap label">
+      <span>© <span data-year>2026</span> Javier Gómez</span>
+      <a href="../index.html">Back to start ↑</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=4" defer></script>
+</body>
+</html>
