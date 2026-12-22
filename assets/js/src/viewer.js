@@ -13,11 +13,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const PAPER = 0xF1EEE6;
-const INK = 0x191917;
-const BLOCK = 0xDDD8CB;
-const BLOCK_2 = 0xCFC9BA;
-const PATH = 0xE4572E;
+const PAPER = 0xD9D4C9;
+const INK = 0x22211D;
+const BLOCK = 0xE2DDD2;
+const BLOCK_2 = 0xCBC5B8;
+const PATH = 0x6F7A55;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
