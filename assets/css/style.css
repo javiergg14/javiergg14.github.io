@@ -728,6 +728,13 @@ html:not(.js) .cams-nav, html:not(.js) .cams-filter { display: none; }
 @media (min-width: 861px) { .cams-panel { position: sticky; top: 88px; } }
 .cam-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cam-game { margin-top: 24px; }
+.more { border-bottom: 1px solid var(--line-strong); }
+.more-first { margin-top: 64px; border-top: 1px solid var(--line-strong); }
+.more summary { padding: 18px 0; font-family: var(--font-sans); font-weight: 600; font-size: 1.1rem; }
+.more summary:hover { color: var(--path-text); }
+.more[open] { padding-bottom: 32px; }
+.more .prose + .cams { margin-top: 20px; }
+.more summary + .cam-h { margin-top: 20px; }
 @media (max-width: 860px) {
   .cam-default, .cams { grid-template-columns: 1fr; }
 }

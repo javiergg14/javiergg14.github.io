@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=16">
+  <link rel="stylesheet" href="../assets/css/style.css?v=17">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
           <div>
             <h1>Son of Ithaca</h1>
             <p class="cs-role"><span class="label">My role</span> Level design · Cameras</p>
-            <p class="cs-lede">A 3D action-adventure inspired by The Odyssey. You play as Telemachus and use the masks of the gods to fight and solve puzzles. I designed the map of Level 1, its puzzles and its cameras.</p>
+            <p class="cs-lede">A 3D action-adventure inspired by The Odyssey. You play as Telemachus and use the masks of the gods to fight and solve puzzles. I designed the map of Level 1, its puzzles and 22 of its 23 camera zones.</p>
           </div>
           <dl class="spec" aria-label="Project details">
             <div><dt>Team</dt><dd>Nobody Games Studio · ~30 people</dd></div>
@@ -87,7 +87,7 @@
         <section class="cs-section" id="overview" aria-labelledby="h-overview">
           <h2 id="h-overview">A closed door and three keys</h2>
           <div class="prose">
-            <p>Level 1 is an island with the entrance to the underworld in the middle. The player reaches that door early, finds it closed and has to look for three Cerberus statues to open it. On the way they get two masks, Hermes to cross water and Apollo to shoot light, and each one opens a side of the map.</p>
+            <p>Level 1 is an island with the entrance to the underworld in the middle. The player reaches that door early, finds it closed and has to look for three Cerberus statues to open it. On the way they get two masks, Hermes to cross water and Apollo to shoot light.</p>
           </div>
           <div class="two-col">
             <div class="boxed">
@@ -95,7 +95,7 @@
               <ul>
                 <li>The design of the Level 1 map</li>
                 <li>The puzzles and where each one goes</li>
-                <li>The cameras, also the ones that point at secrets</li>
+                <li>22 of the 23 camera zones, also the ones that point at secrets</li>
               </ul>
             </div>
             <div class="boxed">
@@ -110,9 +110,10 @@
           </div>
         </section>
         <section class="cs-section" id="map" aria-labelledby="h-map">
-          <h2 id="h-map">The map</h2>
+          <h2 id="h-map">Showing the way without the HUD</h2>
           <div class="prose">
-            <p>The first part is a single path. From Athena's altar the map opens, with the sanctuary in the centre and one mask on each side. This is a simplified model with the same layout and measurements as the final level.</p>
+            <p>The map is what we changed the most. At first it didn't show the player where to go, and we didn't want to solve it with the HUD or by telling them what to do. We redesigned it so it feels a bit like an open world, where the player chooses which way to go and the level leads them to what we had planned.</p>
+            <p>The first part is a single path. From Athena's altar the map opens, with the sanctuary in the centre and one mask on each side.</p>
           </div>
           <div class="map" data-map>
             <div class="map-canvas">
@@ -142,7 +143,7 @@
         <section class="cs-section" id="blockout" aria-labelledby="h-blockout">
           <h2 id="h-blockout">From blocks to the final level</h2>
           <div class="prose">
-            <p>The level was built with plain boxes before the art went in. Here both versions have the same layout, so the difference is what the art adds. In the blockout, the slopes and the water are blue. Drag the line to compare them.</p>
+            <p>The level was built with plain boxes before the art went in. Drag the line to compare them. In the blockout, the slopes and the water are blue.</p>
           </div>
           <figure class="compare-tall">
             <div class="compare">
@@ -154,12 +155,12 @@
               <input type="range" min="0" max="100" value="50" aria-label="Move the divider between the blockout and the final version">
             </div>
           </figure>
-          <p class="caption">Both versions were modelled again for this page.</p>
+          <p class="caption">Both versions are simplified models made for this page, with the layout and measurements of the final level.</p>
         </section>
         <section class="cs-section" id="puzzles" aria-labelledby="h-puzzles">
           <h2 id="h-puzzles">Four puzzles with one rule</h2>
           <div class="prose">
-            <p>The player shoots light at a sun statue and the statue fires it forward. Other statues turn 90° and send the light in a new direction. When it reaches a moon statue, the gate opens. The rule is the same in the four puzzles and what changes is how many statues there are and where they stand.</p>
+            <p>The player shoots light at a sun statue and the statue fires it forward. Other statues turn 90° and send the light in a new direction. When it reaches a moon statue, the gate opens. What changes in each puzzle is how many statues there are and where they stand.</p>
           </div>
           <ul class="legend">
             <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="m-fire" cx="10" cy="10" r="7"/></svg>Fires the light</li>
@@ -190,24 +191,12 @@
         <section class="cs-section" id="cameras" aria-labelledby="h-cameras">
           <h2 id="h-cameras">One camera and 23 exceptions</h2>
           <div class="prose">
-            <p>The player never controls the camera in Son of Ithaca, so I decide what they see at every moment. Level 1 has one default camera and 23 zones where another one takes over because there is something the default camera would not show. I placed and tuned them with a tool my teammates programmed.</p>
+            <p>The player never controls the camera in Son of Ithaca. A default camera follows them from above, and in Level 1 there are 23 zones where another one takes over to show something the default camera would miss. I placed and tuned 22 of them with a tool my teammates programmed. Here are five of them.</p>
           </div>
 
-          <h3 class="cam-h">The default camera</h3>
-          <div class="cam-default">
-            <svg class="cam-side" viewBox="0 0 320 250" role="img" aria-label="Side view: the camera is 22 metres up and 23.5 metres behind the player, looking 42.5 degrees down.">
-              <path class="d-ground" d="M14 214 H306"/>
-              <path class="d-cone" d="M52 42 L70.6 214 H306 V121.7 Z"/>
-              <path class="d-ray" d="M52 42 L242 206"/>
-              <path class="d-dim" d="M52 58 V214 M52 232 H242 M52 226 V238 M242 226 V238"/>
-              <g class="d-cam" transform="translate(52 42) rotate(132.5) scale(1.3)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g>
-              <circle class="d-man" cx="242" cy="206" r="8"/>
-              <text x="44" y="140" text-anchor="end" transform="rotate(-90 44 140)" dx="22">22 m</text><text x="147" y="247" text-anchor="middle">23.5 m</text><text x="78" y="36">42.5° down · FOV 50</text>
-            </svg>
-            <div class="prose">
-              <p>It follows Telemachus from above, always looking north. From this height the player sees the enemies around them and the next stretch of path, which is what they need most of the time.</p>
-              <p>It has two problems. It never shows the horizon, so the player can't see where they are going, and anything under a roof or behind a cliff stays hidden. The 23 zones are there to solve those cases.</p>
-            </div>
+          <h3 class="cam-h">The first path</h3>
+          <div class="prose">
+            <p>The default camera never shows the horizon. Here it goes from 42.5° to 20° and the level appears. It is a straight path without danger, so I can spend it on the view.</p>
           </div>
           <figure class="cam-compare">
             <div class="compare">
@@ -218,47 +207,46 @@
               <div class="compare-handle" aria-hidden="true"></div>
               <input type="range" min="0" max="100" value="40" aria-label="Move the divider between the default camera and the camera zone">
             </div>
-            <figcaption class="caption">The first path, a few steps apart. The zone changes the angle from 42.5° to 20° and the level appears.</figcaption>
+            <figcaption class="caption">The two images are a few steps apart.</figcaption>
           </figure>
 
-          <h3 class="cam-h">Three types of zone</h3>
+          <h3 class="cam-h">Athena's altar</h3>
           <div class="prose">
-            <p>A zone is an invisible box. When the player walks in, the camera changes to the one of that zone, and it can work in three ways. In the drawings, seen from above, the player walks from left to right.</p>
+            <p>The camera comes down close to the statue. This is where the player learns what a checkpoint is, so nothing else competes with the owl.</p>
           </div>
-          <div class="cam-types">
-            <article class="cam-type">
-              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera moves next to the player and keeps the same angle."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-ray" d="M50 92 V50"/><path class="d-ray" d="M100 92 V50"/><path class="d-ray" d="M150 92 V50"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam is-old"><g transform="translate(50 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g><g transform="translate(100 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g><g class="d-cam"><g transform="translate(150 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
-              <div>
-                <h4>It follows the player <span>16 zones</span></h4>
-                <p>Same behaviour as the default camera with another distance, angle or lens. I use it where the player keeps moving, or to come close to something important like an altar.</p>
-              </div>
-              <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-altar.webp" alt="Telemachus next to the owl statue of Athena, seen from close." width="1278" height="719" loading="lazy"><figcaption class="caption">Athena's altar. 12 m up, 30° down.</figcaption></figure>
-            </article>
-            <article class="cam-type">
-              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera stays on one point and turns to look at the player."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-ray" d="M100 94 L52 46 M100 92 V50 M100 94 L148 46"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam"><g transform="translate(100 96) rotate(45)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
-              <div>
-                <h4>It stays and turns <span>3 zones</span></h4>
-                <p>The camera is on a tripod and turns to keep the player in the centre. It only turns sideways and the tilt never changes, so the horizon stays at the same height. I use it on paths where the view changes while the player walks.</p>
-              </div>
-              <div class="cam-pair">
-                <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-turna.webp" alt="Start of the sand path: the stone arch and the sanctuary behind it." width="1278" height="719" loading="lazy"><figcaption class="caption">Sand path, start.</figcaption></figure>
-                <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-turnb.webp" alt="End of the sand path from the same point: the high bridge and the mountain." width="1278" height="719" loading="lazy"><figcaption class="caption">Sand path, end, from the same tripod.</figcaption></figure>
-              </div>
-            </article>
-            <article class="cam-type">
-              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera does not move and its frame covers the whole zone."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-cone" d="M100 92 L24 20 H176 Z"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam"><g transform="translate(100 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
-              <div>
-                <h4>It doesn't move <span>4 zones</span></h4>
-                <p>Position and angle are locked and the player walks inside the frame. Three of the four are puzzles, because the player has to compare statues and can't do that if the picture moves. The other one is the sanctuary.</p>
-              </div>
-              <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-sanctuary.webp" alt="The round sanctuary with the ruins of the lake, dead trees on the left and a gate on the right." width="1278" height="719" loading="lazy"><figcaption class="caption">The sanctuary. The dead trees on the left mark the first Cerberus.</figcaption></figure>
-            </article>
-          </div>
+          <figure class="cam-game"><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-altar.webp" alt="Telemachus next to the owl statue of Athena, seen from close." width="1278" height="719" loading="lazy"></figure>
 
-          <h3 class="cam-h">All the cameras of the level</h3>
+          <h3 class="cam-h">The sand path</h3>
           <div class="prose">
-            <p>Each number is a zone, in the order of the route. Choose one to see its box, where the camera stands and the picture it gives.</p>
+            <p>The camera stays on a tripod and turns with the player. At the end of the turn they see the bridge and the mountain they are going to climb.</p>
           </div>
+          <div class="cam-pair cam-game">
+                <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-turna.webp" alt="Start of the sand path: the stone arch and the sanctuary behind it." width="1278" height="719" loading="lazy"><figcaption class="caption">Start of the path.</figcaption></figure>
+                <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-turnb.webp" alt="End of the sand path from the same point: the high bridge and the mountain." width="1278" height="719" loading="lazy"><figcaption class="caption">End of the path, from the same tripod.</figcaption></figure>
+              </div>
+
+          <h3 class="cam-h">A chest behind the cliff</h3>
+          <div class="prose">
+            <p>The default camera can't see this ledge because the cliff is in the way. Three zones turn the view 45°, 100° and 170° while the player goes around it, and the chest only shows up in the last one.</p>
+          </div>
+          <div class="cam-steps cam-game">
+            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-06.webp" alt="First camera: the player at the start of the ledge." width="1200" height="675" loading="lazy"><figcaption class="caption">45°</figcaption></figure>
+            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-07.webp" alt="Second camera: the player on the ledge with the cliff on the left." width="1200" height="675" loading="lazy"><figcaption class="caption">100°</figcaption></figure>
+            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-08.webp" alt="Third camera: the chest at the end of the ledge." width="1200" height="675" loading="lazy"><figcaption class="caption">170°</figcaption></figure>
+          </div>
+          <figure class="cam-game"><img class="media" style="--ratio:16 / 10" src="../assets/img/ithaca-05.webp" alt="Telemachus next to the chest on the cliff ledge, in the game." width="1440" height="900" loading="lazy"><figcaption class="caption">The chest in the game.</figcaption></figure>
+
+          <h3 class="cam-h">The big mountain puzzle</h3>
+          <div class="prose">
+            <p>This camera doesn't move, because the player has to compare the statues. It is far enough to fit the two terraces and the two gates, so they see what each turn does without walking back.</p>
+          </div>
+          <figure class="cam-game"><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-19.webp" alt="The puzzle of the big mountain, with its two terraces, in the simplified model." width="1200" height="675" loading="lazy"><figcaption class="caption">Drawn with the simplified model and the real values of the camera.</figcaption></figure>
+
+          <details class="more more-first">
+            <summary>See the 23 zones on the map</summary>
+            <div class="prose">
+              <p>Choose a number to see its zone, where the camera stands and the picture it gives.</p>
+            </div>
           <div class="cams" data-cams>
             <div class="cams-map">
               <div class="viewer-bar cams-filter" role="group" aria-label="Filter by type">
@@ -337,7 +325,7 @@
                 <img src="../assets/img/cam-03.webp" alt="The sanctuary, seen from its camera in the simplified model." width="1200" height="675" loading="lazy">
                 <h4><span class="cam-n">3</span>The sanctuary</h4>
                 <dl class="cam-data"><div><dt>Type</dt><dd>Fixed</dd></div><div><dt>Position</dt><dd>On a set point</dd></div><div><dt>Angle</dt><dd>20° down</dd></div><div><dt>Lens</dt><dd>FOV 60</dd></div></dl>
-                <p>A camera on a high point that never moves. It fits the closed exit and, behind it, the places where the Cerberus statues are.</p>
+                <p>A camera on a high point that never moves. It fits the closed exit and, behind it, the places where the Cerberus statues are. A teammate made this one.</p>
               </li>
               <li class="cam-item" data-type="turn">
                 <img src="../assets/img/cam-04.webp" alt="Hermes bridge, seen from its camera in the simplified model." width="1200" height="675" loading="lazy">
@@ -464,23 +452,60 @@
               <p class="caption">Drawn with the simplified model, using the position, angle and lens each camera has in the game.</p>
             </div>
           </div>
-
-          <h3 class="cam-h">Three zones for one chest</h3>
+          </details>
+          <details class="more">
+            <summary>How the cameras work</summary>
+            <h3 class="cam-h">The default camera</h3>
+          <div class="cam-default">
+            <svg class="cam-side" viewBox="0 0 320 250" role="img" aria-label="Side view: the camera is 22 metres up and 23.5 metres behind the player, looking 42.5 degrees down.">
+              <path class="d-ground" d="M14 214 H306"/>
+              <path class="d-cone" d="M52 42 L70.6 214 H306 V121.7 Z"/>
+              <path class="d-ray" d="M52 42 L242 206"/>
+              <path class="d-dim" d="M52 58 V214 M52 232 H242 M52 226 V238 M242 226 V238"/>
+              <g class="d-cam" transform="translate(52 42) rotate(132.5) scale(1.3)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g>
+              <circle class="d-man" cx="242" cy="206" r="8"/>
+              <text x="44" y="140" text-anchor="end" transform="rotate(-90 44 140)" dx="22">22 m</text><text x="147" y="247" text-anchor="middle">23.5 m</text><text x="78" y="36">42.5° down · FOV 50</text>
+            </svg>
+            <div class="prose">
+              <p>It follows Telemachus from above, always looking north. From this height the player sees the enemies around them and the next stretch of path, which is what they need most of the time.</p>
+              <p>It has two problems. It never shows the horizon, so the player can't see where they are going, and anything under a roof or behind a cliff stays hidden. The 23 zones are there to solve those cases.</p>
+            </div>
+          </div>
+          <h3 class="cam-h">Three types of zone</h3>
           <div class="prose">
-            <p>A narrow ledge goes around a cliff above the Hermes beach, and the default camera can't see it because the cliff is in the way. Numbers 6, 7 and 8 share the job. They look 45°, 100° and 170° to the left, so the camera goes around the cliff with the player and the chest only shows up in the last one.</p>
+            <p>A zone is an invisible box. When the player walks in, the camera changes to the one of that zone, and it can work in three ways. In the drawings, seen from above, the player walks from left to right.</p>
           </div>
-          <div class="cam-steps">
-            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-06.webp" alt="First camera: the player at the start of the ledge." width="1200" height="675" loading="lazy"><figcaption class="caption">45°</figcaption></figure>
-            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-07.webp" alt="Second camera: the player on the ledge with the cliff on the left." width="1200" height="675" loading="lazy"><figcaption class="caption">100°</figcaption></figure>
-            <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/cam-08.webp" alt="Third camera: the chest at the end of the ledge." width="1200" height="675" loading="lazy"><figcaption class="caption">170°</figcaption></figure>
+          <div class="cam-types">
+            <article class="cam-type">
+              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera moves next to the player and keeps the same angle."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-ray" d="M50 92 V50"/><path class="d-ray" d="M100 92 V50"/><path class="d-ray" d="M150 92 V50"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam is-old"><g transform="translate(50 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g><g transform="translate(100 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g><g class="d-cam"><g transform="translate(150 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
+              <div>
+                <h4>It follows the player <span>16 zones</span></h4>
+                <p>Same behaviour as the default camera with another distance, angle or lens. I use it where the player keeps moving, or to come close to something important like an altar.</p>
+              </div>
+            </article>
+            <article class="cam-type">
+              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera stays on one point and turns to look at the player."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-ray" d="M100 94 L52 46 M100 92 V50 M100 94 L148 46"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam"><g transform="translate(100 96) rotate(45)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
+              <div>
+                <h4>It stays and turns <span>3 zones</span></h4>
+                <p>The camera is on a tripod and turns to keep the player in the centre. It only turns sideways and the tilt never changes, so the horizon stays at the same height. I use it on paths where the view changes while the player walks.</p>
+              </div>
+            </article>
+            <article class="cam-type">
+              <svg class="cam-dia" viewBox="0 0 200 112" role="img" aria-label="The camera does not move and its frame covers the whole zone."><rect class="d-zone" x="20" y="14" width="160" height="52"/><path class="d-cone" d="M100 92 L24 20 H176 Z"/><path class="d-walk" d="M50 42 H150"/><circle class="d-man is-old" cx="50" cy="42" r="5"/><circle class="d-man is-old" cx="100" cy="42" r="5"/><circle class="d-man" cx="150" cy="42" r="5"/><g class="d-cam"><g transform="translate(100 96) rotate(0)"><rect x="-7" y="-1" width="14" height="10"/><path d="M-4 -1 L-6 -7 H6 L4 -1 Z"/></g></g></svg>
+              <div>
+                <h4>It doesn't move <span>4 zones</span></h4>
+                <p>Position and angle are locked and the player walks inside the frame. Three of the four are puzzles, because the player has to compare statues and can't do that if the picture moves. The other one is the sanctuary.</p>
+              </div>
+              <figure><img class="media" style="--ratio:16 / 9" src="../assets/img/ithaca-cam-sanctuary.webp" alt="The round sanctuary with the ruins of the lake, dead trees on the left and a gate on the right." width="1278" height="719" loading="lazy"><figcaption class="caption">The sanctuary. The dead trees on the left mark the first Cerberus. Camera made by a teammate.</figcaption></figure>
+            </article>
           </div>
-          <figure class="cam-game"><img class="media" style="--ratio:16 / 10" src="../assets/img/ithaca-05.webp" alt="Telemachus next to the chest on the cliff ledge, in the game." width="1440" height="900" loading="lazy"><figcaption class="caption">The chest in the game.</figcaption></figure>
 
           <h3 class="cam-h">Going from one to another</h3>
           <div class="prose">
             <p>There are no cuts while the player is moving. Position, rotation and lens slide to the new camera, and most of the change happens in the first second. This matters because the controls depend on the camera, and pressing up always means walking away from it. With a cut, the character would suddenly walk in another direction. That is also why the cliff has three turns and not a single big one.</p>
-            <p>Two other cameras can take control, and the team made both. When the player locks on an enemy, the camera looks 65° down at the point between them and moves back if they separate. The cinematics show the wake-up on the beach, the masks, the Cerberus statues and the gates that open, so the player knows what they have just changed.</p>
+            <p>Two other cameras can take control, and neither of them is mine. When the player locks on an enemy, the camera looks 65° down at the point between them and moves back if they separate. The cinematics show the wake-up on the beach, the masks, the Cerberus statues and the gates that open, so the player knows what they have just changed.</p>
           </div>
+          </details>
         </section>
         <section class="cs-section" id="result" aria-labelledby="h-result">
           <h2 id="h-result">The level in 3D</h2>
