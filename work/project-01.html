@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project One · Javier Gómez, Level Designer</title>
-  <meta name="description" content="Level design breakdown of Project One: map, blockout, pacing, cameras and playtests.">
+  <title>Son of Ithaca · Javier Gómez, Level Designer</title>
+  <meta name="description" content="Level design breakdown of Level 1 of Son of Ithaca: map, blockout, light puzzles, cameras and enemies.">
   <meta name="theme-color" content="#D9D4C9">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Project One · Level design breakdown">
-  <meta property="og:description" content="Map, blockout, pacing, cameras and playtests.">
+  <meta property="og:title" content="Son of Ithaca · Level design breakdown">
+  <meta property="og:description" content="Map, blockout, light puzzles, cameras and enemies of Level 1.">
   <meta property="og:url" content="https://javiergg14.github.io/work/project-01.html">
+  <meta property="og:image" content="https://javiergg14.github.io/assets/img/og.jpg">
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=8">
+  <link rel="stylesheet" href="../assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,177 +40,202 @@
   <main id="main">
     <section class="cs-hero">
       <div class="wrap">
-        <a class="back" href="../index.html#work">All levels</a>
+        <a class="back" href="../index.html#work">Back to work</a>
         <div class="cs-title-row">
           <div>
-            <h1><span class="todo">Project One</span></h1>
-            <p class="cs-role"><span class="label">My role</span> <span class="todo">Level designer · Level 1</span></p>
-            <p class="cs-lede"><span class="todo">One or two sentences: the game, the level you made, and the single idea the level is built around.</span></p>
+            <h1>Son of Ithaca</h1>
+            <p class="cs-role"><span class="label">My role</span> Level design · Cameras · Enemy programming</p>
+            <p class="cs-lede">A 3D action-adventure inspired by The Odyssey. You play as Telemachus and use the masks of the gods to fight and solve puzzles. I designed the map of Level 1, its puzzles and its cameras.</p>
           </div>
           <dl class="spec" aria-label="Project details">
-            <div><dt>Team</dt><dd class="todo">[Studio name] · ~30 people</dd></div>
-            <div><dt>Duration</dt><dd class="todo">[N] weeks</dd></div>
-            <div><dt>Engine</dt><dd class="todo">[Engine] · [Scripting]</dd></div>
-            <div><dt>Genre</dt><dd class="todo">3D action-adventure</dd></div>
-            <div><dt>Play</dt><dd><a href="#" class="todo">itch.io ↗</a></dd></div>
+            <div><dt>Team</dt><dd>Nobody Games Studio · ~30 people</dd></div>
+            <div><dt>Level made</dt><dd>March to June 2026</dd></div>
+            <div><dt>Engine</dt><dd>Wave Engine, made by the team · Lua</dd></div>
+            <div><dt>Genre</dt><dd>3D action-adventure</dd></div>
+            <div><dt>Play</dt><dd><a href="https://nobody-games-studio.itch.io/son-of-ithaca" target="_blank" rel="noopener">itch.io</a></dd></div>
           </dl>
         </div>
         <figure class="cs-cover">
-          <div class="ph ph-video" style="--ratio: 21 / 9"><span>VIDEO · 21:9 · Level walkthrough, 1–2 min, no music over your voice notes</span></div>
+          <a class="trailer" href="https://youtu.be/PYzuc0fsHpM" target="_blank" rel="noopener">
+            <img class="media" style="--ratio:21 / 9" src="../assets/img/ithaca-06.webp" alt="Telemachus looking over a valley with a stone bridge and enemies on the cliffs." width="1440" height="900">
+            <span class="trailer-cta">Watch the trailer</span>
+          </a>
         </figure>
       </div>
     </section>
 
     <div class="wrap cs-layout">
       <aside class="toc" aria-label="On this page">
-                <ol>
+        <ol>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#map">Map</a></li>
           <li><a href="#blockout">Blockout</a></li>
-          <li><a href="#pacing">Pacing</a></li>
+          <li><a href="#puzzles">Puzzles</a></li>
           <li><a href="#cameras">Cameras</a></li>
-          <li><a href="#iteration">Playtests</a></li>
-          <li><a href="#result">Final level</a></li>
-          <li><a href="#takeaways">Takeaways</a></li>
+          <li><a href="#enemies">Enemies</a></li>
+          <li><a href="#result">3D level</a></li>
         </ol>
       </aside>
 
       <article>
-        <!-- 01 -->
         <section class="cs-section" id="overview" aria-labelledby="h-overview" style="padding-top:0">
-          <h2 id="h-overview">The goal of the level</h2>
+          <h2 id="h-overview">A closed door and three keys</h2>
           <div class="prose">
-            <p><span class="todo">What the level has to do inside the game: teach a mechanic, introduce a place, test the player. Two or three short sentences.</span></p>
+            <p>Level 1 is an island with the entrance to the underworld in the middle. The player reaches that door early, finds it closed and has to look for three Cerberus statues to open it. On the way they get two masks, Hermes to cross water and Apollo to shoot light, and each one opens a side of the map.</p>
           </div>
           <div class="two-col">
             <div class="boxed">
-              <span class="label">Constraints</span>
+              <span class="label">What I did</span>
               <ul>
-                <li><span class="todo">[e.g. 10–15 minutes of play]</span></li>
-                <li><span class="todo">[e.g. only two masks unlocked]</span></li>
-                <li><span class="todo">[e.g. fixed camera, no player control]</span></li>
+                <li>The design of the Level 1 map</li>
+                <li>The puzzles and where each one goes</li>
+                <li>The cameras, also the ones that point at secrets</li>
+                <li>The enemy base that the game's enemies are built on</li>
               </ul>
             </div>
             <div class="boxed">
-              <span class="label">What I owned</span>
+              <span class="label">What is in the level</span>
               <ul>
-                <li><span class="todo">[Layout and zone distribution]</span></li>
-                <li><span class="todo">[Puzzle design]</span></li>
-                <li><span class="todo">[Camera placement]</span></li>
+                <li>2 masks and 3 Cerberus statues</li>
+                <li>4 light puzzles</li>
+                <li>23 camera zones</li>
+                <li>10 skeletons and 5 sirens</li>
               </ul>
             </div>
           </div>
         </section>
-
-        <!-- 02 -->
         <section class="cs-section" id="map" aria-labelledby="h-map">
-          <h2 id="h-map">Layout and wayfinding</h2>
+          <h2 id="h-map">The map</h2>
           <div class="prose">
-            <p><span class="todo">How the player moves through the space and how they know where to go: landmarks, light, sight lines.</span></p>
+            <p>The first part is a single path. From Athena's altar the map opens, with the sanctuary in the centre and one mask on each side. This view is drawn from the final level file.</p>
           </div>
           <div class="map" data-map>
             <div class="map-canvas">
-              <div class="ph" style="--ratio: 4 / 3"><span>IMG · 4:3 · Top-down map of the level, clean and labelled</span></div>
-              <button class="pin" type="button" style="--x:18%;--y:78%" aria-label="Note 1">1</button>
-              <button class="pin" type="button" style="--x:36%;--y:40%" aria-label="Note 2">2</button>
-              <button class="pin" type="button" style="--x:66%;--y:24%" aria-label="Note 3">3</button>
-              <button class="pin" type="button" style="--x:80%;--y:70%" aria-label="Note 4">4</button>
+              <img src="../assets/img/ithaca-l1-map.webp" alt="Top view of Level 1, from the beach at the bottom to the mountains at the top." width="1480" height="1784">
+              <svg class="map-route" viewBox="0 0 370 446" aria-hidden="true"><path d="M144 426 L143 392 L142 352 L139 328 L153 307 L173 290 L189 262 L199 248"/></svg>
+              <button class="pin" type="button" style="--x:38.9%;--y:95.5%" aria-label="1. The beach">1</button>
+              <button class="pin" type="button" style="--x:47.8%;--y:67.7%" aria-label="2. Athena's altar">2</button>
+              <button class="pin" type="button" style="--x:57.3%;--y:52.7%" aria-label="3. The sanctuary">3</button>
+              <button class="pin" type="button" style="--x:12.7%;--y:19.5%" aria-label="4. Hermes shrine">4</button>
+              <button class="pin" type="button" style="--x:44.3%;--y:40.8%" aria-label="5. First Cerberus">5</button>
+              <button class="pin" type="button" style="--x:86.2%;--y:52.5%" aria-label="6. Apollo shrine">6</button>
+              <button class="pin" type="button" style="--x:54.6%;--y:11.7%" aria-label="7. Second Cerberus">7</button>
+              <button class="pin" type="button" style="--x:79.5%;--y:43.7%" aria-label="8. Third Cerberus">8</button>
             </div>
             <ol class="map-notes">
-              <li><div><strong class="todo">[Place name]</strong><p class="todo">Why it is here and what the player learns.</p></div></li>
-              <li><div><strong class="todo">[Place name]</strong><p class="todo">The landmark that pulls the player forward.</p></div></li>
-              <li><div><strong class="todo">[Place name]</strong><p class="todo">The puzzle and how the space hints at the answer.</p></div></li>
-              <li><div><strong class="todo">[Place name]</strong><p class="todo">The payoff, and the shortcut back.</p></div></li>
+              <li><div><strong>The beach</strong><p>Telemachus wakes up here. One path leads into the forest and through the tutorial.</p></div></li>
+              <li><div><strong>Athena's altar</strong><p>A checkpoint in the middle of the level. The way to the Hermes side opens on the left and the way to the Apollo side on the right.</p></div></li>
+              <li><div><strong>The sanctuary</strong><p>The exit to Level 2. The player finds it early and closed, and three Cerberus statues around the map open it.</p></div></li>
+              <li><div><strong>Hermes shrine</strong><p>The last island on the west side. The Hermes mask lets the player cross water for a short time.</p></div></li>
+              <li><div><strong>First Cerberus</strong><p>On the rise above the Hermes beach.</p></div></li>
+              <li><div><strong>Apollo shrine</strong><p>The highest corner of the small mountain. The Apollo mask fires light, which is what the puzzles run on.</p></div></li>
+              <li><div><strong>Second Cerberus</strong><p>At the end of the big mountain, behind the longest light puzzle.</p></div></li>
+              <li><div><strong>Third Cerberus</strong><p>Across the lake. This is where the player needs both masks, one to cross the water and one to solve the puzzles.</p></div></li>
             </ol>
           </div>
         </section>
-
-        <!-- 03 -->
         <section class="cs-section" id="blockout" aria-labelledby="h-blockout">
-          <h2 id="h-blockout">From grey boxes to the final level</h2>
+          <h2 id="h-blockout">From blocks to the final level</h2>
           <div class="prose">
-            <p><span class="todo">What the blockout proved before art came in, and what you kept or changed. Drag the line to compare.</span></p>
+            <p>The level was built with plain boxes before the art went in. The beach, the path and the sanctuary stayed where they were. The ground between the sanctuary and the big mountain ended up as a lake, and two of the four puzzles are there. Drag the line to compare both versions.</p>
           </div>
-          <figure>
+          <figure class="compare-tall">
             <div class="compare">
-              <div class="layer"><div class="ph"><span>IMG · 16:9 · Blockout, same camera</span></div></div>
-              <div class="layer layer-after"><div class="ph ph-alt"><span style="margin-left:auto">IMG · 16:9 · Final, same camera</span></div></div>
-              <span class="compare-tag left">Blockout</span>
+              <div class="layer"><img src="../assets/img/ithaca-l1-map-blockout.webp" alt="Blockout of the level, 2 April 2026, seen from above." width="1480" height="1784" loading="lazy"></div>
+              <div class="layer layer-after"><img src="../assets/img/ithaca-l1-map.webp" alt="Final level seen from the same point." width="1480" height="1784" loading="lazy"></div>
+              <span class="compare-tag left">2 April</span>
               <span class="compare-tag right">Final</span>
               <div class="compare-handle" aria-hidden="true"></div>
               <input type="range" min="0" max="100" value="50" aria-label="Move the divider between the blockout and the final version">
             </div>
-            <figcaption class="caption"><span class="label">Fig. 03</span><span class="todo">[What changed between the two versions]</span></figcaption>
           </figure>
-
-          <h3>Process</h3>
-          <div class="shots" style="margin-top:12px">
-            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Paper map</span></div><figcaption class="caption"><span class="label">A</span>Sketch</figcaption></figure>
-            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Blockout v1</span></div><figcaption class="caption"><span class="label">B</span>First pass</figcaption></figure>
-            <figure class="shot" style="grid-column:span 3"><div class="ph" style="--ratio:1"><span>Blockout v2</span></div><figcaption class="caption"><span class="label">C</span>After playtest</figcaption></figure>
-            <figure class="shot" style="grid-column:span 3"><div class="ph ph-alt" style="--ratio:1"><span>Final</span></div><figcaption class="caption"><span class="label">D</span>Shipped</figcaption></figure>
+          <div class="stages">
+            <figure><img src="../assets/img/ithaca-l1-stage-1.webp" alt="Top view of the level, 23 Mar" width="555" height="669" loading="lazy"><figcaption class="caption"><span class="label">23 Mar</span>Beach, path and first clearing</figcaption></figure>
+            <figure><img src="../assets/img/ithaca-l1-stage-2.webp" alt="Top view of the level, 28 Mar" width="555" height="669" loading="lazy"><figcaption class="caption"><span class="label">28 Mar</span>The Hermes islands go in</figcaption></figure>
+            <figure><img src="../assets/img/ithaca-l1-stage-3.webp" alt="Top view of the level, 2 Apr" width="555" height="669" loading="lazy"><figcaption class="caption"><span class="label">2 Apr</span>Sanctuary and Apollo mountains</figcaption></figure>
+            <figure><img src="../assets/img/ithaca-l1-stage-4.webp" alt="Top view of the level, 19 Apr" width="555" height="669" loading="lazy"><figcaption class="caption"><span class="label">19 Apr</span>Art and puzzles going in</figcaption></figure>
+            <figure><img src="../assets/img/ithaca-l1-stage-5.webp" alt="Top view of the level, Jun" width="555" height="669" loading="lazy"><figcaption class="caption"><span class="label">Jun</span>Final</figcaption></figure>
           </div>
         </section>
-
-        <!-- 04 -->
-        <section class="cs-section" id="pacing" aria-labelledby="h-pacing">
-          <h2 id="h-pacing">Beat by beat</h2>
+        <section class="cs-section" id="puzzles" aria-labelledby="h-puzzles">
+          <h2 id="h-puzzles">Four puzzles with one rule</h2>
           <div class="prose">
-            <p><span class="todo">How tension rises and drops along the level. Edit the numbers in the list and the chart redraws itself.</span></p>
+            <p>The player shoots light at a sun statue and the statue fires it forward. Other statues turn 90° and send the light in a new direction. When it reaches a moon statue, the gate opens. The rule is the same in the four puzzles and what changes is how many statues there are and where they stand.</p>
           </div>
-          <div class="beats-chart" data-beats="beats-p1"></div>
-          <ol class="beats-list" id="beats-p1">
-            <li data-intensity="2"><span class="kind">Explore</span><strong class="todo">[Arrival]</strong><p class="todo">Short description.</p></li>
-            <li data-intensity="4"><span class="kind">Puzzle</span><strong class="todo">[First puzzle]</strong><p class="todo">Short description.</p></li>
-            <li data-intensity="7"><span class="kind">Combat</span><strong class="todo">[Ambush]</strong><p class="todo">Short description.</p></li>
-            <li data-intensity="3"><span class="kind">Rest</span><strong class="todo">[Viewpoint]</strong><p class="todo">Short description.</p></li>
-            <li data-intensity="6"><span class="kind">Puzzle</span><strong class="todo">[Main puzzle]</strong><p class="todo">Short description.</p></li>
-            <li data-intensity="9"><span class="kind">Climax</span><strong class="todo">[Final fight]</strong><p class="todo">Short description.</p></li>
-          </ol>
+          <ul class="legend">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="m-fire" cx="10" cy="10" r="7"/></svg>Fires the light</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="m-turn" x="4.5" y="4.5" width="11" height="11" transform="rotate(45 10 10)"/></svg>Turns</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="m-gate" x="4" y="4" width="12" height="12"/></svg>Opens a gate</li>
+          </ul>
+          <article class="puzzle">
+            <h3>Small mountain</h3>
+            <p>One statue to turn, one gate. It comes right after the Apollo mask and it is the simplest of the four.</p>
+            <div class="puzzle-media"><img class="media" style="--ratio:4 / 3" src="../assets/img/ithaca-07.webp" alt="The clearing on the small mountain, with a moon gate and three statues." width="1440" height="900" loading="lazy"><div class="plan-fig"><img src="../assets/img/ithaca-l1-puzzle-1.webp" alt="Plan of the first puzzle: three statues and one gate." width="800" height="600" loading="lazy"><svg viewBox="0 0 56 42" aria-hidden="true"><circle class="m-fire" cx="17.0" cy="34.0" r="1.90"/><rect class="m-turn" x="16.39" y="19.39" width="3.23" height="3.23" transform="rotate(45 18.0 21.0)"/><rect class="m-gate" x="32.38" y="19.39" width="3.23" height="3.23"/></svg></div></div>
+          </article>
+          <article class="puzzle">
+            <h3>Lake pillars</h3>
+            <p>Two statues to turn. The four stand on pillars in the water with the path in the middle, so the light crosses in front of the player.</p>
+            <div class="puzzle-media"><img class="media" style="--ratio:4 / 3" src="../assets/img/ithaca-10.webp" alt="A grass path crossing the water between four statues on pillars." width="1440" height="900" loading="lazy"><div class="plan-fig"><img src="../assets/img/ithaca-l1-puzzle-4.webp" alt="Plan of the pillar puzzle: four statues on both sides of a path." width="800" height="600" loading="lazy"><svg viewBox="0 0 56 42" aria-hidden="true"><circle class="m-fire" cx="39.0" cy="11.0" r="1.90"/><rect class="m-turn" x="15.38" y="9.38" width="3.23" height="3.23" transform="rotate(45 17.0 11.0)"/><rect class="m-turn" x="16.39" y="20.39" width="3.23" height="3.23" transform="rotate(45 18.0 22.0)"/><rect class="m-gate" x="37.38" y="20.39" width="3.23" height="3.23"/></svg></div></div>
+          </article>
+          <article class="puzzle">
+            <h3>Big mountain</h3>
+            <p>Three statues to turn and two gates, spread over two terraces. The first gate opens the way to the second half.</p>
+            <div class="puzzle-media"><img class="media" style="--ratio:4 / 3" src="../assets/img/ithaca-09.webp" alt="Two moon gates and their statues on separate terraces." width="1440" height="900" loading="lazy"><div class="plan-fig"><img src="../assets/img/ithaca-l1-puzzle-2.webp" alt="Plan of the mountain puzzle: six statues on two terraces and two gates." width="800" height="600" loading="lazy"><svg viewBox="0 0 84 63" aria-hidden="true"><circle class="m-fire" cx="69.0" cy="29.0" r="2.85"/><rect class="m-turn" x="54.58" y="36.58" width="4.84" height="4.84" transform="rotate(45 57.0 39.0)"/><rect class="m-turn" x="55.58" y="25.58" width="4.84" height="4.84" transform="rotate(45 58.0 28.0)"/><rect class="m-turn" x="24.58" y="35.58" width="4.84" height="4.84" transform="rotate(45 27.0 38.0)"/><rect class="m-gate" x="24.58" y="25.58" width="4.84" height="4.84"/><rect class="m-gate" x="24.58" y="42.58" width="4.84" height="4.84"/></svg></div></div>
+          </article>
+          <article class="puzzle">
+            <h3>Lake ruins</h3>
+            <p>Three statues to turn and two gates. Half of the statues are on the other side of the water, so the player needs both masks.</p>
+            <div class="puzzle-media"><img class="media" style="--ratio:4 / 3" src="../assets/img/ithaca-12.webp" alt="Telemachus on a ruined platform, looking at a moon gate across the water." width="1440" height="900" loading="lazy"><div class="plan-fig"><img src="../assets/img/ithaca-l1-puzzle-3.webp" alt="Plan of the lake puzzle: two rows of three statues with water in between." width="800" height="600" loading="lazy"><svg viewBox="0 0 60 45" aria-hidden="true"><circle class="m-fire" cx="17.0" cy="36.0" r="2.04"/><rect class="m-turn" x="16.27" y="8.27" width="3.46" height="3.46" transform="rotate(45 18.0 10.0)"/><rect class="m-turn" x="21.27" y="8.27" width="3.46" height="3.46" transform="rotate(45 23.0 10.0)"/><rect class="m-turn" x="31.27" y="8.27" width="3.46" height="3.46" transform="rotate(45 33.0 10.0)"/><rect class="m-gate" x="21.27" y="34.27" width="3.46" height="3.46"/><rect class="m-gate" x="31.27" y="34.27" width="3.46" height="3.46"/></svg></div></div>
+          </article>
         </section>
-
-        <!-- 05 -->
         <section class="cs-section" id="cameras" aria-labelledby="h-cameras">
-          <h2 id="h-cameras">Where the camera stands, and why</h2>
+          <h2 id="h-cameras">What the camera shows</h2>
           <div class="prose">
-            <p><span class="todo">What each camera has to show the player, and the rule you followed to place them.</span></p>
+            <p>The game follows the player from above, looking 42.5° down. In 23 places of the level a camera zone takes over and changes the angle, the distance or the lens because there is something the player should see, like a mask, a statue, a whole puzzle or a secret. In the cave under the small mountain, for example, the camera goes down to 15° to look inside, and there is a chest there.</p>
           </div>
           <div class="shots">
-            <figure class="shot" style="grid-column:span 6">
-              <div class="viewfinder" tabindex="0"><span class="rec">CAM 01</span><div class="ph"><span>IMG · 16:9 · In-game shot</span></div></div>
-              <figcaption class="caption"><span class="label">Intent</span><span class="todo">[Reveal the goal before the player can reach it]</span></figcaption>
+            <figure class="shot is-half">
+              <div class="viewfinder" tabindex="0"><span class="rec">20° DOWN · FOV 50</span><img class="media" src="../assets/img/ithaca-02.webp" alt="Telemachus on the first path with the game title over the valley." width="1440" height="900" loading="lazy"></div>
+              <figcaption class="caption">The camera drops low on the first path, so the title comes in over the valley the player is about to cross.</figcaption>
             </figure>
-            <figure class="shot" style="grid-column:span 6">
-              <div class="ph ph-alt"><span>IMG · 16:9 · Same spot in the editor, camera and frustum visible</span></div>
-              <figcaption class="caption"><span class="label">Setup</span><span class="todo">[Position, angle, focal length]</span></figcaption>
+            <figure class="shot is-half">
+              <div class="viewfinder" tabindex="0"><span class="rec">45° DOWN · FOV 45</span><img class="media" src="../assets/img/ithaca-03.webp" alt="Telemachus on a sandy island with a chest on a smaller island." width="1440" height="900" loading="lazy"></div>
+              <figcaption class="caption">On the Hermes beach it pulls back 40 m up and 40 m behind, so the player can see the way between the islands and the chest.</figcaption>
+            </figure>
+            <figure class="shot is-half">
+              <div class="viewfinder" tabindex="0"><span class="rec">30° DOWN · FOV 45</span><img class="media" src="../assets/img/ithaca-04.webp" alt="Telemachus in front of the Hermes shrine between tall rocks." width="1440" height="900" loading="lazy"></div>
+              <figcaption class="caption">At the shrines it comes closer and lower, so the statue is in the centre when the player gets the mask.</figcaption>
+            </figure>
+            <figure class="shot is-half">
+              <div class="viewfinder" tabindex="0"><span class="rec">45° DOWN · FOV 50</span><img class="media" src="../assets/img/ithaca-05.webp" alt="Telemachus next to a chest on a cliff ledge above a bridge." width="1440" height="900" loading="lazy"></div>
+              <figcaption class="caption">This chest is a secret. Three camera zones turn the view around the cliff until the ledge is visible.</figcaption>
             </figure>
           </div>
         </section>
-
-        <!-- 06 -->
-        <section class="cs-section" id="iteration" aria-labelledby="h-iteration">
-          <h2 id="h-iteration">What playtests changed</h2>
+        <section class="cs-section" id="enemies" aria-labelledby="h-enemies">
+          <h2 id="h-enemies">How the skeleton fights</h2>
           <div class="prose">
-            <p><span class="todo">How many sessions, with whom, and what you measured.</span></p>
+            <p>I programmed in Lua the enemy base that the game's enemies are built on. The skeleton is the most common enemy in Level 1, and this is what it does in each state.</p>
           </div>
           <div class="table-scroll">
             <table class="log">
-              <thead><tr><th scope="col">Test</th><th scope="col">What happened</th><th scope="col">Why I think it happened</th><th scope="col">What I changed</th></tr></thead>
+              <thead><tr><th scope="col">State</th><th scope="col">What it does</th></tr></thead>
               <tbody>
-                <tr><td data-th="Test">PT 01</td><td data-th="What happened" class="todo">[Players missed the exit]</td><td data-th="Why I think it happened" class="todo">[The door was out of frame]</td><td data-th="What I changed" class="todo">[Moved CAM 02, added a light]</td></tr>
-                <tr><td data-th="Test">PT 02</td><td data-th="What happened" class="todo">[Observation]</td><td data-th="Why I think it happened" class="todo">[Hypothesis]</td><td data-th="What I changed" class="todo">[Change]</td></tr>
-                <tr><td data-th="Test">PT 03</td><td data-th="What happened" class="todo">[Observation]</td><td data-th="Why I think it happened" class="todo">[Hypothesis]</td><td data-th="What I changed" class="todo">[Change]</td></tr>
+                <tr><td data-th="State">Patrol</td><td data-th="What it does">Walks around its area at 1.5 m/s and stops from time to time.</td></tr>
+                <tr><td data-th="State">Chase</td><td data-th="What it does">Sees the player at 8 m and follows them around obstacles. It gives up at 14 m.</td></tr>
+                <tr><td data-th="State">Orbit</td><td data-th="What it does">At 5 m it circles the player for 1.2 to 2.5 seconds before it attacks.</td></tr>
+                <tr><td data-th="State">Warning</td><td data-th="What it does">Holds the pose for 0.75 seconds. My first version held it for 0.45, and I made it longer so the player has time to react.</td></tr>
+                <tr><td data-th="State">Attack</td><td data-th="What it does">A lunge that can hit for less than half a second.</td></tr>
+                <tr><td data-th="State">Dodge</td><td data-th="What it does">Can jump aside when the player attacks, with 4 seconds between dodges so it can be learned.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
-
-        <!-- 07 -->
         <section class="cs-section" id="result" aria-labelledby="h-result">
-          <h2 id="h-result">The level as shipped</h2>
-          <div class="viewer" data-viewer data-src="">
+          <h2 id="h-result">The level in 3D</h2>
+          <div class="viewer" data-viewer data-src="../assets/models/son-of-ithaca-level-1.glb">
             <div class="viewer-stage">
-              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>3D · GLB model of the level. Put the file in assets/models/ and set data-src</span></div>
+              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>Loading the level</span></div>
             </div>
             <div class="viewer-bar" role="toolbar" aria-label="3D view controls">
               <button type="button" data-action="rotate" aria-pressed="true">Auto-rotate</button>
@@ -220,26 +246,15 @@
             </div>
             <p class="viewer-help label"><span class="viewer-status" aria-live="polite"></span><span>Drag to orbit · Right-drag to pan · Click, then scroll to zoom</span></p>
           </div>
-          <div class="shots" style="margin-top:32px">
-            <figure class="shot is-wide"><div class="ph"><span>IMG · 16:9</span></div></figure>
-            <figure class="shot"><div class="ph ph-alt" style="--ratio: 4 / 5"><span>IMG · 4:5</span></div></figure>
-          </div>
-        </section>
-
-        <!-- 08 -->
-        <section class="cs-section" id="takeaways" aria-labelledby="h-takeaways">
-          <h2 id="h-takeaways">What I would do differently</h2>
-          <div class="prose">
-            <p><span class="todo">Two or three honest points. What worked, what did not, and what you would try next time.</span></p>
-          </div>
+          <p class="caption">Simplified version of the final level. The 3D art is by the Nobody Games Studio team.</p>
         </section>
       </article>
     </div>
 
-    <nav class="next" aria-label="Next project">
+    <nav class="next" aria-label="Contact">
       <div class="wrap">
-        <a href="project-02.html">
-          <span><span class="label">Next level</span><strong class="todo">Project Two</strong></span>
+        <a href="../index.html#contact">
+          <strong>Contact</strong>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -253,6 +268,6 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=8" defer></script>
+  <script src="../assets/js/main.js?v=9" defer></script>
 </body>
 </html>

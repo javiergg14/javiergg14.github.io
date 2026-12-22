@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -146,17 +146,17 @@
           <h1 id="hero-title">Javier Gómez <span class="role">Level Designer</span></h1>
           <p class="hero-lede">I design 3D levels and place the cameras that show&nbsp;them.</p>
           <div class="hero-actions">
-            <a class="btn btn-solid" href="#work">See the levels</a>
+            <a class="btn btn-solid" href="#work">See the level</a>
             <a class="btn btn-line" href="assets/Javier-Gomez-CV.pdf" download>Download CV</a>
           </div>
           <p class="status">Open to level design roles · <a href="mailto:javigg011205@gmail.com">javigg011205@gmail.com</a></p>
         </div>
 
         <a class="featured" href="work/project-01.html">
-          <div class="ph ph-video"><span>VIDEO · 16:9 · 15–20 s loop of your best level</span></div>
+          <img class="media" src="assets/img/ithaca-02.webp" alt="Son of Ithaca title over the first valley of Level 1." width="1440" height="900">
           <span class="featured-body">
-            <span class="featured-title"><span class="todo">Project One</span></span>
-            <span class="featured-meta label"><span class="todo">Level designer · Level 1 · ~30 people</span></span>
+            <span class="featured-title">Son of Ithaca</span>
+            <span class="featured-meta label">Level 1 · Team of ~30</span>
           </span>
           <span class="featured-cta">See how I built it</span>
         </a>
@@ -167,56 +167,37 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 id="work-title">Levels</h2>
+          <h2 id="work-title">Work</h2>
         </header>
 
         <div class="work-list">
 
           <article class="project is-flipped" aria-labelledby="p1-title">
             <a class="project-media" href="work/project-01.html" tabindex="-1" aria-hidden="true">
-              <div class="ph ph-video"><span>VIDEO · 16:9 · 15–20 s loop of the level's best moment</span></div>
+              <img class="media" style="--ratio:16 / 10" src="assets/img/ithaca-06.webp" alt="" width="1440" height="900" loading="lazy">
             </a>
             <div class="project-body">
-              <h3 id="p1-title"><a href="work/project-01.html"><span class="todo">Project One</span></a></h3>
-              <p class="project-summary"><span class="todo">One sentence on what the level asks of the player and why it is interesting.</span></p>
+              <h3 id="p1-title"><a href="work/project-01.html">Son of Ithaca</a></h3>
+              <p class="project-summary">An island with a closed door in the middle and three statues to find before it opens.</p>
               <ul class="tags">
                 <li class="tag is-main">Level design</li>
+                <li class="tag">Puzzles</li>
                 <li class="tag">Camera placement</li>
-                <li class="tag">3D environment</li>
+                <li class="tag">Enemy programming</li>
               </ul>
               <dl class="meta">
-                <div><dt>Role</dt><dd class="todo">Level designer</dd></div>
-                <div><dt>Team</dt><dd class="todo">~30 people</dd></div>
-                <div><dt>Engine</dt><dd class="todo">[Engine]</dd></div>
-                <div><dt>Year</dt><dd class="todo">2026</dd></div>
+                <div><dt>Role</dt><dd>Level designer, Level 1</dd></div>
+                <div><dt>Team</dt><dd>~30 people</dd></div>
+                <div><dt>Engine</dt><dd>Wave Engine · Lua</dd></div>
+                <div><dt>Year</dt><dd>2026</dd></div>
               </dl>
               <ul class="did">
-                <li><span class="todo">Designed the layout, the puzzles and the flow of the level.</span></li>
-                <li><span class="todo">Placed every camera to frame the key moments.</span></li>
-                <li><span class="todo">Ran [N] playtests and changed [X] after them.</span></li>
+                <li>Designed the map of Level 1.</li>
+                <li>Designed the puzzles and where to place them.</li>
+                <li>Placed the cameras, also the ones that show secrets.</li>
+                <li>Programmed the enemy base in Lua.</li>
               </ul>
               <a class="text-link" href="work/project-01.html">Read the breakdown</a>
-            </div>
-          </article>
-
-          <article class="project" aria-labelledby="p2-title">
-            <a class="project-media" href="work/project-02.html" tabindex="-1" aria-hidden="true">
-              <div class="ph ph-alt" style="--ratio: 4 / 3"><span>IMG · 4:3 · Cover shot or top-down map</span></div>
-            </a>
-            <div class="project-body">
-              <h3 id="p2-title"><a href="work/project-02.html"><span class="todo">Project Two</span></a></h3>
-              <p class="project-summary"><span class="todo">One sentence on the game and on your part in it.</span></p>
-              <ul class="tags">
-                <li class="tag is-main">[Main skill]</li>
-                <li class="tag">[Skill]</li>
-              </ul>
-              <dl class="meta">
-                <div><dt>Role</dt><dd class="todo">[Role]</dd></div>
-                <div><dt>Team</dt><dd class="todo">~16 people</dd></div>
-                <div><dt>Engine</dt><dd class="todo">[Engine]</dd></div>
-                <div><dt>Year</dt><dd class="todo">2025</dd></div>
-              </dl>
-              <a class="text-link" href="work/project-02.html">Read the breakdown</a>
             </div>
           </article>
 
@@ -233,9 +214,9 @@
           <h2 id="models-title">Environments in 3D</h2>
         </header>
         <div class="model-row">
-          <div class="viewer" data-viewer data-src="">
+          <div class="viewer" data-viewer data-src="assets/models/son-of-ithaca-level-1.glb">
             <div class="viewer-stage">
-              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>3D · GLB model of an environment. Put the file in assets/models/ and set data-src</span></div>
+              <div class="ph viewer-ph" style="--ratio: 16 / 9"><span>Loading the level</span></div>
             </div>
             <div class="viewer-bar" role="toolbar" aria-label="3D view controls">
               <button type="button" data-action="rotate" aria-pressed="true">Auto-rotate</button>
@@ -247,13 +228,13 @@
             <p class="viewer-help label"><span class="viewer-status" aria-live="polite"></span><span>Drag to orbit · Right-drag to pan · Click, then scroll to zoom</span></p>
           </div>
           <div class="model-info">
-            <h3 class="todo">[Environment name]</h3>
-            <p><span class="todo">Two sentences: what this space is for and what to look at while you orbit it.</span></p>
+            <h3>Son of Ithaca, Level 1</h3>
+            <p>The whole level in a simplified model. The round building in the middle is the sanctuary, and the paths to the islands and to the mountains start next to it.</p>
             <dl class="meta">
-              <div><dt>Project</dt><dd class="todo">[Project]</dd></div>
-              <div><dt>Built in</dt><dd class="todo">[Engine / tool]</dd></div>
-              <div><dt>Size</dt><dd class="todo">[e.g. 60 × 40 m]</dd></div>
-              <div><dt>Stage</dt><dd class="todo">[Blockout / Final]</dd></div>
+              <div><dt>Project</dt><dd>Son of Ithaca</dd></div>
+              <div><dt>Built in</dt><dd>Wave Engine</dd></div>
+              <div><dt>Size</dt><dd>About 350 × 430 m</dd></div>
+              <div><dt>Stage</dt><dd>Final</dd></div>
             </dl>
           </div>
         </div>
@@ -270,38 +251,33 @@
         <div class="shots">
           <figure class="shot is-wide">
             <div class="viewfinder" tabindex="0">
-              <span class="rec">CAM 01</span>
-              <div class="ph"><span>IMG · 16:9 · Wide establishing shot</span></div>
+              <img class="media" src="assets/img/ithaca-03.webp" alt="Telemachus on a sandy island with a chest on a smaller island." width="1440" height="900" loading="lazy">
             </div>
-            <figcaption><span class="todo">[What this shot is for]</span><span class="label todo">Project One · 24 mm</span></figcaption>
+            <figcaption>The whole beach in one view, chest included<span class="label">45° · FOV 45</span></figcaption>
           </figure>
           <figure class="shot">
             <div class="viewfinder" tabindex="0">
-              <span class="rec">CAM 02</span>
-              <div class="ph ph-alt" style="--ratio: 4 / 5"><span>IMG · 4:5 · Vertical detail</span></div>
+              <img class="media" style="--ratio:4 / 5" src="assets/img/ithaca-04.webp" alt="Telemachus in front of the Hermes shrine between tall rocks." width="1440" height="900" loading="lazy">
             </div>
-            <figcaption><span class="todo">[What this shot is for]</span><span class="label todo">Project One · 50 mm</span></figcaption>
+            <figcaption>The Hermes shrine<span class="label">30° · FOV 45</span></figcaption>
           </figure>
           <figure class="shot">
             <div class="viewfinder" tabindex="0">
-              <span class="rec">CAM 03</span>
-              <div class="ph"><span>IMG · 16:9</span></div>
+              <img class="media" src="assets/img/ithaca-05.webp" alt="Telemachus next to a chest on a cliff ledge above a bridge." width="1440" height="900" loading="lazy">
             </div>
-            <figcaption><span class="todo">[What this shot is for]</span><span class="label todo">35 mm</span></figcaption>
+            <figcaption>A secret chest on a ledge<span class="label">45° · FOV 50</span></figcaption>
           </figure>
           <figure class="shot">
             <div class="viewfinder" tabindex="0">
-              <span class="rec">CAM 04</span>
-              <div class="ph ph-alt"><span>IMG · 16:9</span></div>
+              <img class="media" src="assets/img/ithaca-08.webp" alt="A walled shrine with sunflowers and torches next to the sea." width="1440" height="900" loading="lazy">
             </div>
-            <figcaption><span class="todo">[What this shot is for]</span><span class="label todo">35 mm</span></figcaption>
+            <figcaption>The Apollo shrine<span class="label">30° · FOV 45</span></figcaption>
           </figure>
           <figure class="shot">
             <div class="viewfinder" tabindex="0">
-              <span class="rec">CAM 05</span>
-              <div class="ph"><span>IMG · 16:9</span></div>
+              <img class="media" src="assets/img/ithaca-09.webp" alt="Two moon gates and their statues on separate terraces." width="1440" height="900" loading="lazy">
             </div>
-            <figcaption><span class="todo">[What this shot is for]</span><span class="label todo">85 mm</span></figcaption>
+            <figcaption>Both halves of a puzzle<span class="label">45° · FOV 45</span></figcaption>
           </figure>
         </div>
       </div>
@@ -403,6 +379,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=8" defer></script>
+  <script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>

@@ -283,6 +283,8 @@ a:hover { color: var(--path-text); }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23D9D4C9'/%3E%3C/svg%3E") center / 28px no-repeat;
 }
 
+.media { width: 100%; height: auto; aspect-ratio: var(--ratio, 16 / 9); object-fit: cover; border: 1px solid var(--line-strong); }
+
 /* ---------- Work ---------- */
 .work-list { display: grid; gap: clamp(56px, 8vw, 104px); }
 
@@ -324,6 +326,7 @@ a:hover { color: var(--path-text); }
 .shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .shot { grid-column: span 4; margin: 0; }
 .shot.is-wide { grid-column: span 8; }
+.shot.is-half { grid-column: span 6; }
 .shot figcaption { margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
 .shot figcaption .label { color: var(--ink-3); white-space: nowrap; }
 
@@ -360,10 +363,10 @@ a:hover { color: var(--path-text); }
 }
 
 @media (max-width: 900px) {
-  .shot, .shot.is-wide { grid-column: span 12; }
+  .shot, .shot.is-wide, .shot.is-half { grid-column: span 12; }
 }
 @media (min-width: 560px) and (max-width: 900px) {
-  .shot { grid-column: span 6; }
+  .shot, .shot.is-half { grid-column: span 6; }
 }
 
 /* ---------- About ---------- */
@@ -549,6 +552,43 @@ figure { margin: 0; }
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
 }
 .compare:focus-within .compare-handle { box-shadow: 0 0 0 3px rgba(86, 105, 127, .35); }
+
+.compare-tall { max-width: 640px; }
+.compare .layer img { width: 100%; }
+
+/* The level at five dates */
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.stages .caption { display: block; font-size: 0.85rem; }
+.stages .caption .label { display: block; }
+@media (max-width: 720px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+
+/* The map stays in view while the notes scroll */
+@media (min-width: 861px) { .map-canvas { position: sticky; top: 88px; } }
+
+/* Main path over the map */
+.map-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-route path { fill: none; stroke: #22211D; stroke-width: 2.6; stroke-dasharray: 5 4; stroke-linejoin: round; }
+
+/* Puzzles: screenshot next to its plan */
+.puzzle + .puzzle { margin-top: 48px; }
+.puzzle p { max-width: 64ch; }
+.puzzle-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.plan-fig { position: relative; }
+.plan-fig img { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line-strong); }
+.plan-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-fire, .m-turn, .m-gate { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.m-fire { fill: #E3C878; }
+.m-turn { fill: #F3F0E8; }
+.m-gate { fill: var(--path); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.92rem; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend svg { width: 20px; height: 20px; }
+@media (max-width: 600px) { .puzzle-media { grid-template-columns: 1fr; } }
+
+/* Trailer link on the cover */
+.trailer { display: block; position: relative; }
+.trailer-cta { position: absolute; left: 16px; bottom: 16px; background: var(--ink); color: var(--paper); padding: 12px 18px; font-family: var(--font-sans); font-weight: 600; }
+.trailer:hover .trailer-cta { background: var(--path); color: #F3F0E8; }
 
 /* Beat chart */
 .beats-chart { border: 1px solid var(--line-strong); background: var(--paper); padding: 20px 20px 12px; }
