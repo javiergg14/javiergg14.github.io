@@ -119,8 +119,6 @@ a:hover { color: var(--path-text); }
 .nav a { font-size: 0.95rem; text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
 .nav a .cp { color: var(--ink-3); font-size: 0.7rem; }
 .nav a:hover .cp, .nav a[aria-current] .cp { color: var(--path-text); }
-.nav .nav-cv { border: 1.5px solid var(--ink); padding: 6px 12px; }
-.nav .nav-cv:hover { background: var(--ink); color: var(--paper); }
 
 @media (max-width: 720px) {
   .brand-role { display: none; }
