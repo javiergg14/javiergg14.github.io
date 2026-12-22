@@ -301,6 +301,16 @@ a:hover { color: var(--path-text); }
 .project h3 a { text-decoration: none; }
 .project-summary { margin-top: 16px; font-size: 1.1rem; max-width: 42ch; }
 
+/* Closed project: image, title and what the game is about. The click opens its page */
+.entry-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; padding: 16px; border: 1px solid var(--line-strong); background: var(--paper); text-decoration: none; transition: border-color .2s var(--ease); }
+.entry-link:hover { border-color: var(--path); color: inherit; }
+.entry-body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-right: 12px; }
+.entry-title { font-family: var(--font-sans); font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-variation-settings: "wdth" 75; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.entry-text { max-width: 46ch; }
+.entry-meta { color: var(--ink-3); }
+.entry-cta { font-family: var(--font-sans); font-weight: 600; text-decoration: underline; text-decoration-color: var(--path); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 760px) { .entry-link { grid-template-columns: 1fr; } .entry-body { padding: 0 0 8px; } }
+
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; list-style: none; }
 .tag { border: 1px solid var(--line-strong); padding: 4px 8px; font-size: 0.68rem; color: var(--ink-2); background: var(--paper); }
 .tag.is-main { border-color: var(--path); color: var(--path-text); }
