@@ -391,7 +391,12 @@ body { -webkit-user-select: none; user-select: none; }
 
 /* ---------- Toolkit carousel ---------- */
 .toolkit { margin-top: clamp(56px, 7vw, 96px); }
-.toolkit-title { font-size: 1.3rem; font-variation-settings: "wdth" 80; color: var(--ink); max-width: var(--wrap); margin: 0 auto 16px; padding: 0 var(--gutter); }
+.toolkit-title { font-size: 1.3rem; font-variation-settings: "wdth" 80; color: var(--ink); }
+.toolkit-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--wrap); margin: 0 auto 16px; padding: 0 var(--gutter); }
+.toolkit-pause { appearance: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); padding: 6px 12px; font-family: var(--font-sans); font-size: .85rem; font-weight: 600; }
+.toolkit-pause:hover { background: var(--paper-2); }
+.toolkit-pause[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+html:not(.js) .toolkit-pause { display: none; }
 .marquee {
   display: flex; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
@@ -401,7 +406,7 @@ body { -webkit-user-select: none; user-select: none; }
   list-style: none; display: flex; flex-shrink: 0; min-width: 100%;
   animation: marquee 48s linear infinite;
 }
-.marquee:hover .marquee-group, .marquee:focus-within .marquee-group { animation-play-state: paused; }
+.marquee:hover .marquee-group, .toolkit.is-paused .marquee-group { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .tk { display: flex; align-items: center; gap: 12px; padding: 18px 28px; border-right: 1px solid var(--line); white-space: nowrap; }
 .tk-ico { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); flex-shrink: 0; }
@@ -415,7 +420,7 @@ body { -webkit-user-select: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .marquee-group { animation: none; }
-  .marquee-group[aria-hidden] { display: none; }
+  .marquee-group[aria-hidden], .toolkit-pause { display: none; }
 }
 
 /* ---------- Contact ---------- */
@@ -548,10 +553,11 @@ figure { margin: 0; }
   text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 4px 8px;
 }
 .compare-tag.left { left: 12px; }
-.compare-tag.right { right: 12px; background: var(--path); }
+.compare-tag.right { right: 12px; background: var(--path-text); }
 .compare input[type="range"] {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
 }
+.compare:has(input:focus-visible) { outline: 2px solid var(--path); outline-offset: 3px; }
 .compare:focus-within .compare-handle { box-shadow: 0 0 0 3px rgba(86, 105, 127, .35); }
 
 .compare-tall { max-width: 640px; }

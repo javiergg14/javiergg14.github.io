@@ -12,7 +12,7 @@
       if (loaded || !entries.some(function (e) { return e.isIntersecting; })) return;
       loaded = true;
       vio.disconnect();
-      import(new URL('viewer.bundle.js?v=10', scriptSrc).href).catch(function () {
+      import(new URL('viewer.bundle.js?v=11', scriptSrc).href).catch(function () {
         viewers.forEach(function (v) {
           var s = v.querySelector('.viewer-status');
           if (s) s.textContent = 'The 3D viewer could not load.';
@@ -67,6 +67,16 @@
       });
     });
   }
+
+  /* ---------- Tools carousel: a way to stop it without a mouse ---------- */
+  document.querySelectorAll('.toolkit').forEach(function (kit) {
+    var button = kit.querySelector('.toolkit-pause');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var paused = kit.classList.toggle('is-paused');
+      button.setAttribute('aria-pressed', String(paused));
+    });
+  });
 
   /* ---------- Annotated map: pins <-> notes ---------- */
   document.querySelectorAll('[data-map]').forEach(function (map) {

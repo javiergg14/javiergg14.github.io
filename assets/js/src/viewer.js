@@ -1,7 +1,7 @@
 /* 3D environment viewer.
    Source file. The site loads the bundled copy in assets/js/viewer.bundle.js.
    Rebuild after editing (needs Node):
-     npm i three esbuild
+     npm i three@0.170.0 esbuild
      npx esbuild assets/js/src/viewer.js --bundle --minify --format=esm --outfile=assets/js/viewer.bundle.js
 
    Markup:
@@ -239,6 +239,30 @@ function createViewer(root) {
       else if (root.requestFullscreen) root.requestFullscreen();
     }
   });
+  // Keyboard: arrows turn the model, + and - zoom. Same limits as the mouse
+  stage.tabIndex = 0;
+  stage.setAttribute('role', 'application');
+  stage.setAttribute('aria-label', '3D model of the level. Arrow keys turn it, plus and minus zoom.');
+  stage.addEventListener('keydown', (e) => {
+    if (!content || e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    const step = Math.PI / 24;
+    if (e.key === 'ArrowLeft') s.theta -= step;
+    else if (e.key === 'ArrowRight') s.theta += step;
+    else if (e.key === 'ArrowUp') s.phi -= step;
+    else if (e.key === 'ArrowDown') s.phi += step;
+    else if (e.key === '+' || e.key === '=') s.radius /= 1.1;
+    else if (e.key === '-') s.radius *= 1.1;
+    else return;
+    e.preventDefault();
+    s.phi = Math.max(0.01, Math.min(controls.maxPolarAngle, s.phi));
+    s.radius = Math.max(controls.minDistance, Math.min(controls.maxDistance, s.radius));
+    camera.position.setFromSpherical(s).add(controls.target);
+    controls.autoRotate = false;
+    syncButtons();
+    controls.update();
+  });
+
   // Stop auto-rotation as soon as someone grabs the model
   controls.addEventListener('start', () => { controls.autoRotate = false; syncButtons(); });
 
