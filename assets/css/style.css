@@ -565,10 +565,6 @@ figure { margin: 0; }
 .compare .layer img { width: 100%; }
 
 /* The level at five dates */
-.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
-.stages .caption { display: block; font-size: 0.85rem; }
-.stages .caption .label { display: block; }
-@media (max-width: 720px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
 
 /* The map stays in view while the notes scroll */
 @media (min-width: 861px) { .map-canvas { position: sticky; top: 88px; } }

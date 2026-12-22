@@ -7,6 +7,7 @@
    Markup:
    <div class="viewer" data-viewer data-src="assets/models/level.glb">  (leave data-src empty for the sample blockout)
      ... toolbar buttons with data-action="rotate|wire|top|reset|full"
+     ... to switch versions: data-action="model" data-model="assets/models/other.glb"
    </div>
 */
 import * as THREE from 'three';
@@ -171,7 +172,7 @@ function createViewer(root) {
     const radius = Math.max(size.x, size.z, size.y) * 0.55;
     const dist = radius / Math.tan((camera.fov * Math.PI) / 360);
     home.target.copy(center);
-    home.pos.copy(center).add(new THREE.Vector3(dist * 0.62, dist * 0.5, dist * 0.62));
+    home.pos.copy(center).add(new THREE.Vector3(dist * 0.47, dist * 0.41, dist * 0.47));
     camera.near = Math.max(0.05, dist / 200);
     camera.far = dist * 20;
     camera.updateProjectionMatrix();
@@ -230,6 +231,7 @@ function createViewer(root) {
     const a = b.getAttribute('data-action');
     if (a === 'rotate') { controls.autoRotate = !controls.autoRotate; syncButtons(); }
     if (a === 'wire') setWire(!wire);
+    if (a === 'model') load(b.dataset.model);
     if (a === 'top') topView();
     if (a === 'reset') reset();
     if (a === 'full') {
@@ -265,27 +267,46 @@ function createViewer(root) {
     renderer.render(scene, camera);
   });
 
+  // The first model sets the framing. Later ones keep the camera, so versions can be compared from the same spot
   function show(object) {
+    const first = !content;
+    if (content) scene.remove(content);
     content = object;
     scene.add(object);
-    frame(object);
+    if (first) frame(object);
+    if (wire) setWire(true);
     syncButtons();
     root.classList.add('is-ready');
   }
 
-  const src = root.getAttribute('data-src');
-  if (src) {
+  const cache = {};
+  let wanted = '';
+  function load(src) {
+    wanted = src;
+    root.querySelectorAll('[data-action="model"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.model === src)));
+    if (cache[src]) { show(cache[src]); setStatus(''); return; }
     setStatus('Loading model…');
     new GLTFLoader().load(
       src,
       (gltf) => {
         gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        cache[src] = gltf.scene;
+        if (src !== wanted) return;
         show(gltf.scene);
         setStatus('');
       },
       (ev) => { if (ev.total) setStatus('Loading model… ' + Math.round((ev.loaded / ev.total) * 100) + '%'); },
-      () => { setStatus('Could not load the model. Showing the sample blockout.'); show(sampleBlockout()); }
+      () => {
+        if (content) { setStatus('Could not load the model.'); return; }
+        setStatus('Could not load the model. Showing the sample blockout.');
+        show(sampleBlockout());
+      }
     );
+  }
+
+  const src = root.getAttribute('data-src');
+  if (src) {
+    load(src);
   } else {
     show(sampleBlockout());
     setStatus('');

@@ -12,7 +12,7 @@
       if (loaded || !entries.some(function (e) { return e.isIntersecting; })) return;
       loaded = true;
       vio.disconnect();
-      import(new URL('viewer.bundle.js?v=9', scriptSrc).href).catch(function () {
+      import(new URL('viewer.bundle.js?v=10', scriptSrc).href).catch(function () {
         viewers.forEach(function (v) {
           var s = v.querySelector('.viewer-status');
           if (s) s.textContent = 'The 3D viewer could not load.';
