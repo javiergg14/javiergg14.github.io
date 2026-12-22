@@ -91,6 +91,23 @@
     select(0);
   });
 
+  /* ---------- Trailer: YouTube only loads after pressing play ---------- */
+  document.querySelectorAll('[data-video]').forEach(function (box) {
+    var poster = box.querySelector('.video-poster');
+    poster.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.video + '?autoplay=1&rel=0';
+      frame.title = 'Son of Ithaca trailer';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChild(frame, poster);
+      frame.focus();
+    });
+  });
+
   /* ---------- Camera zones: map, filter and panel ---------- */
   document.querySelectorAll('[data-cams]').forEach(function (box) {
     var all = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); };
