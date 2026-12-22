@@ -568,7 +568,7 @@ figure { margin: 0; }
 
 /* Main path over the map */
 .map-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.map-route path { fill: none; stroke: #22211D; stroke-width: 2.6; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.map-route path { fill: none; stroke: #F6F1E6; stroke-width: 2.6; stroke-dasharray: 5 4; stroke-linejoin: round; }
 
 /* Puzzles: screenshot next to its plan */
 .puzzle + .puzzle { margin-top: 48px; }
