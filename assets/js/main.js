@@ -91,6 +91,47 @@
     select(0);
   });
 
+  /* ---------- Camera zones: map, filter and panel ---------- */
+  document.querySelectorAll('[data-cams]').forEach(function (box) {
+    var all = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); };
+    var pins = all('.cam-pin'), zones = all('.cz'), items = all('.cam-item'), filters = all('[data-filter]');
+    var panel = box.querySelector('.cams-panel');
+    var current = 0, type = 'all';
+    var shown = function (i) { return type === 'all' || items[i].dataset.type === type; };
+    var draw = function () {
+      items.forEach(function (item, i) {
+        var on = i === current;
+        item.classList.toggle('is-active', on);
+        pins[i].setAttribute('aria-pressed', String(on));
+        zones[i].classList.toggle('is-active', on);
+        pins[i].classList.toggle('is-off', !shown(i));
+        zones[i].classList.toggle('is-off', !shown(i));
+      });
+    };
+    var step = function (d) {
+      do { current = (current + d + items.length) % items.length; } while (!shown(current));
+      draw();
+    };
+    pins.forEach(function (pin, i) {
+      pin.addEventListener('click', function () {
+        current = i;
+        if (!shown(i)) setFilter('all');
+        draw();
+        if (window.matchMedia('(max-width: 860px)').matches) {
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+    });
+    var setFilter = function (name) {
+      type = name;
+      filters.forEach(function (f) { f.setAttribute('aria-pressed', String(f.dataset.filter === name)); });
+      if (!shown(current)) { current = -1; step(1); } else draw();
+    };
+    filters.forEach(function (f) { f.addEventListener('click', function () { setFilter(f.dataset.filter); }); });
+    all('[data-step]').forEach(function (b) { b.addEventListener('click', function () { step(+b.dataset.step); }); });
+    draw();
+  });
+
   /* ---------- Before / after slider ---------- */
   document.querySelectorAll('.compare').forEach(function (box) {
     var input = box.querySelector('input[type="range"]');

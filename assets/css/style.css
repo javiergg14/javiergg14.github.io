@@ -663,6 +663,77 @@ figure { margin: 0; }
   .viewer-bar button { flex: 1 1 33%; padding: 10px 8px; }
 }
 
+/* ---------- Cameras ---------- */
+.cam-h { margin: 64px 0 16px; font-size: 1.5rem; }
+.cam-default { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: center; }
+.cam-default .prose > p + p { margin-top: 14px; }
+.cam-side { width: 100%; background: var(--paper-2); border: 1px solid var(--line-strong); }
+.cam-side text { font-family: var(--font-mono); font-size: 11px; fill: var(--ink); }
+.cam-compare { margin-top: 32px; }
+.d-ground { stroke: var(--ink); stroke-width: 1.5; }
+.d-cone { fill: var(--path); fill-opacity: .2; }
+.d-ray, .d-dim { fill: none; stroke: var(--path-text); stroke-width: 1.2; }
+.d-ray { stroke-dasharray: 4 3; }
+.d-walk { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+.d-zone { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.d-man { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.d-cam { fill: var(--path-text); }
+.d-man.is-old, .d-cam.is-old { opacity: .4; }
+.cam-types { display: grid; gap: 40px; }
+.cam-type { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px 28px; align-items: center; border-top: 1px solid var(--line-strong); padding-top: 24px; }
+.cam-type > figure, .cam-pair { grid-column: 1 / -1; }
+.cam-dia { width: 100%; background: var(--paper-2); border: 1px solid var(--line-strong); }
+.cam-type h4 { font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 6px; }
+.cam-type h4 span { font-family: var(--font-mono); font-size: .74rem; font-weight: 500; color: var(--path-text); }
+.cam-type p { max-width: 60ch; }
+.cam-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cams-filter { border-top: 1px solid var(--line-strong); border-bottom: 0; }
+.cams-filter button { flex: 1 1 auto; padding: 10px 8px; }
+.cams-filter i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border: 1.5px solid var(--ink); }
+.cams-filter button[aria-pressed="true"] i { border-color: var(--paper); }
+.cams-filter i.is-follow, .cam-pin.is-follow { background: #F3F0E8; border-radius: 50%; }
+.cams-filter i.is-turn, .cam-pin.is-turn { background: #E3C878; border-radius: 35%; }
+.cams-filter i.is-fixed, .cam-pin.is-fixed { background: #A9BACD; border-radius: 0; }
+.cams-canvas { position: relative; overflow: hidden; }
+.cams-canvas img { display: block; width: 100%; height: auto; }
+.cams-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cz-box { fill: #F3F0E8; fill-opacity: .16; stroke: #F3F0E8; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cz.is-turn .cz-box { fill: #E3C878; stroke: #E3C878; }
+.cz.is-fixed .cz-box { fill: #A9BACD; stroke: #A9BACD; }
+.cz-view, .cz-cam { display: none; }
+.cz-view { fill: #F3F0E8; fill-opacity: .5; }
+.cz-cam { fill: #22211D; stroke: #F3F0E8; stroke-width: 1.6; }
+.cz.is-active .cz-view, .cz.is-active .cz-cam { display: block; }
+.cz.is-active .cz-box { stroke-width: 2.5; fill-opacity: .3; }
+.cz.is-off { opacity: .12; }
+.cam-pin { width: 22px; height: 22px; padding: 0; border: 1.5px solid var(--ink); color: var(--ink); font-size: .68rem; line-height: 1; }
+.cam-pin.is-off { opacity: .25; }
+.cam-pin[aria-pressed="true"] { background: var(--ink); color: #F3F0E8; border-color: #F3F0E8; box-shadow: 0 0 0 3px var(--ink); z-index: 2; }
+.cams-list { list-style: none; display: grid; gap: 32px; }
+.js .cam-item { display: none; }
+.js .cam-item.is-active { display: block; }
+.cam-item img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.cam-item h4 { font-size: 1.2rem; margin: 14px 0 10px; display: flex; gap: 10px; align-items: baseline; }
+.cam-n { font-family: var(--font-mono); font-size: .85rem; color: var(--path-text); }
+.cam-data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; border-block: 1px solid var(--line-strong); padding: 10px 0; margin-bottom: 12px; }
+.cam-data dt { font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.cam-data dd { font-size: .92rem; }
+.cams-nav { border-top: 1px solid var(--line-strong); margin-top: 18px; }
+.cams-nav button { flex: 1; }
+html:not(.js) .cams-nav, html:not(.js) .cams-filter { display: none; }
+@media (min-width: 861px) { .cams-panel { position: sticky; top: 88px; } }
+.cam-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cam-game { margin-top: 24px; }
+@media (max-width: 860px) {
+  .cam-default, .cams { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .cam-type, .cam-pair, .cam-steps { grid-template-columns: 1fr; }
+  .cam-pin { width: 19px; height: 19px; font-size: .6rem; }
+  .cam-item p { min-height: 8.5em; }
+}
+
 /* ---------- Cursor ----------
    A drawn version of the system arrow: outlined in ink on the page,
    filled with the accent over anything you can click. Text keeps the
