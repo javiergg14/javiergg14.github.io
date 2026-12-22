@@ -12,7 +12,7 @@
       if (loaded || !entries.some(function (e) { return e.isIntersecting; })) return;
       loaded = true;
       vio.disconnect();
-      import(new URL('viewer.bundle.js?v=7', scriptSrc).href).catch(function () {
+      import(new URL('viewer.bundle.js?v=8', scriptSrc).href).catch(function () {
         viewers.forEach(function (v) {
           var s = v.querySelector('.viewer-status');
           if (s) s.textContent = 'The 3D viewer could not load.';
@@ -21,68 +21,6 @@
     }, { rootMargin: '400px' });
     viewers.forEach(function (v) { vio.observe(v); });
   }
-
-  /* ---------- Custom cursor: a level-editor crosshair ----------
-     Turned on by the first real mouse movement, so it works on touch-screen
-     laptops too, and stays off on phones and tablets. */
-  (function () {
-    var cur, ring, dot, xy, label;
-    var mx = -100, my = -100, on = false;
-    var CELL = 24;
-
-    var place = function (el, x, y) { el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
-    var build = function () {
-      cur = document.createElement('div');
-      cur.className = 'cursor';
-      cur.setAttribute('aria-hidden', 'true');
-      cur.innerHTML = '<span class="cursor-ring"></span><span class="cursor-dot"></span><span class="cursor-xy"></span><span class="cursor-label"></span>';
-      document.body.appendChild(cur);
-      ring = cur.querySelector('.cursor-ring');
-      dot = cur.querySelector('.cursor-dot');
-      xy = cur.querySelector('.cursor-xy');
-      label = cur.querySelector('.cursor-label');
-    };
-
-    var enable = function () {
-      if (!cur) build();
-      on = true;
-      document.documentElement.classList.add('has-cursor');
-      cur.classList.add('is-on');
-    };
-    var disable = function () {
-      on = false;
-      document.documentElement.classList.remove('has-cursor');
-      if (cur) cur.classList.remove('is-on');
-    };
-
-    var hover = function (target) {
-      if (!cur || !target || !target.closest) return;
-      var hint = target.closest('[data-cursor]');
-      var link = target.closest('a, button, label, summary, [role="button"], input');
-      var inBar = target.closest('.viewer-bar');
-      cur.classList.toggle('is-link', !!link);
-      var text = hint && !link && !inBar ? hint.getAttribute('data-cursor') : '';
-      label.textContent = text;
-      cur.classList.toggle('has-label', !!text);
-    };
-
-    document.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') { if (on) disable(); return; }
-      mx = e.clientX; my = e.clientY;
-      if (!on) { enable(); hover(e.target); }
-      place(ring, mx, my); place(dot, mx, my); place(xy, mx, my); place(label, mx, my);
-      xy.textContent = 'X ' + Math.floor((mx + window.scrollX) / CELL) + ' · Y ' + Math.floor((my + window.scrollY) / CELL);
-    }, { passive: true });
-
-    document.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse') { disable(); return; }
-      if (cur) cur.classList.add('is-down');
-    });
-    document.addEventListener('pointerup', function () { if (cur) cur.classList.remove('is-down'); });
-    document.addEventListener('mouseover', function (e) { if (on) hover(e.target); });
-    document.documentElement.addEventListener('mouseleave', function () { if (cur) cur.classList.remove('is-on'); });
-    document.documentElement.addEventListener('mouseenter', function () { if (cur && on) cur.classList.add('is-on'); });
-  })();
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) {

@@ -17,7 +17,7 @@ const PAPER = 0xD9D4C9;
 const INK = 0x22211D;
 const BLOCK = 0xE2DDD2;
 const BLOCK_2 = 0xCBC5B8;
-const PATH = 0x6F7A55;
+const PATH = 0x56697F;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

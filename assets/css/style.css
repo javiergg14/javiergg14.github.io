@@ -15,9 +15,9 @@
   --line-strong: rgba(25, 25, 23, 0.55);
   --grid: rgba(34, 33, 29, 0.05);
 
-  --path: #6F7A55;        /* muted olive: the player's path, graphics and large text */
-  --path-text: #4E5737;   /* same hue, dark enough for small text */
-  --path-soft: #BFC3A8;
+  --path: #56697F;        /* muted slate blue: the player's path, graphics and large text */
+  --path-text: #3B4C61;   /* same hue, dark enough for small text */
+  --path-soft: #B9BFC4;
 
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   /* Reading text: a calm screen serif with open shapes and a generous x-height */
@@ -97,8 +97,8 @@ a:hover { color: var(--path-text); }
 
 /* Text that still needs to be written. Easy to spot, easy to replace. */
 .todo {
-  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(111, 122, 85, 0.09) 6px 12px);
-  box-shadow: inset 0 -1px 0 rgba(111, 122, 85, 0.5);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(86, 105, 127, 0.09) 6px 12px);
+  box-shadow: inset 0 -1px 0 rgba(86, 105, 127, 0.5);
 }
 
 /* ---------- Header ---------- */
@@ -346,8 +346,8 @@ a:hover { color: var(--path-text); }
 .viewfinder::after {
   inset: 0;
   background:
-    linear-gradient(90deg, transparent calc(33.333% - .5px), rgba(111,122,85,.8) calc(33.333% - .5px), rgba(111,122,85,.8) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(111,122,85,.8) calc(66.666% - .5px), rgba(111,122,85,.8) calc(66.666% + .5px), transparent calc(66.666% + .5px)),
-    linear-gradient(180deg, transparent calc(33.333% - .5px), rgba(111,122,85,.8) calc(33.333% - .5px), rgba(111,122,85,.8) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(111,122,85,.8) calc(66.666% - .5px), rgba(111,122,85,.8) calc(66.666% + .5px), transparent calc(66.666% + .5px));
+    linear-gradient(90deg, transparent calc(33.333% - .5px), rgba(86,105,127,.8) calc(33.333% - .5px), rgba(86,105,127,.8) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(86,105,127,.8) calc(66.666% - .5px), rgba(86,105,127,.8) calc(66.666% + .5px), transparent calc(66.666% + .5px)),
+    linear-gradient(180deg, transparent calc(33.333% - .5px), rgba(86,105,127,.8) calc(33.333% - .5px), rgba(86,105,127,.8) calc(33.333% + .5px), transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), rgba(86,105,127,.8) calc(66.666% - .5px), rgba(86,105,127,.8) calc(66.666% + .5px), transparent calc(66.666% + .5px));
   opacity: 0; transition: opacity .25s var(--ease);
 }
 .viewfinder:hover::after, .viewfinder:focus-within::after { opacity: 1; }
@@ -503,11 +503,11 @@ figure { margin: 0; }
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
   width: 34px; height: 34px; border-radius: 50%;
   border: 2.5px solid var(--path); background: var(--paper); color: var(--path-text);
-  font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; 
   transition: transform .2s var(--ease), background-color .2s var(--ease), color .2s var(--ease);
 }
 .pin:hover { transform: translate(-50%, -50%) scale(1.1); }
-.pin[aria-pressed="true"] { background: var(--path); color: #F3F0E8; box-shadow: 0 0 0 6px rgba(111, 122, 85, .22); }
+.pin[aria-pressed="true"] { background: var(--path); color: #F3F0E8; box-shadow: 0 0 0 6px rgba(86, 105, 127, .22); }
 
 .map-notes { list-style: none; counter-reset: note; display: grid; gap: 8px; }
 .map-notes li {
@@ -548,14 +548,14 @@ figure { margin: 0; }
 .compare input[type="range"] {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
 }
-.compare:focus-within .compare-handle { box-shadow: 0 0 0 3px rgba(111, 122, 85, .35); }
+.compare:focus-within .compare-handle { box-shadow: 0 0 0 3px rgba(86, 105, 127, .35); }
 
 /* Beat chart */
 .beats-chart { border: 1px solid var(--line-strong); background: var(--paper); padding: 20px 20px 12px; }
 .beats-chart svg { width: 100%; height: auto; overflow: visible; }
 .beats-chart .axis { stroke: var(--ink); stroke-width: 1.5; }
 .beats-chart .gridline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
-.beats-chart .area { fill: rgba(111, 122, 85, 0.12); }
+.beats-chart .area { fill: rgba(86, 105, 127, 0.12); }
 .beats-chart .curve { fill: none; stroke: var(--path); stroke-width: 2.5; stroke-linejoin: round; }
 .beats-chart .dot { fill: var(--paper); stroke: var(--path); stroke-width: 2; }
 .beats-chart .seg { fill: none; }
@@ -609,7 +609,7 @@ figure { margin: 0; }
 .viewer-bar { display: flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-top: 0; background: var(--paper); }
 .viewer-bar button {
   appearance: none; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink);
-  padding: 10px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  padding: 10px 14px; font-size: 0.85rem; font-weight: 600; 
 }
 .viewer-bar button:hover { background: var(--paper-2); }
 .viewer-bar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -622,33 +622,18 @@ figure { margin: 0; }
   .viewer-bar button { flex: 1 1 33%; padding: 10px 8px; }
 }
 
-/* ---------- Custom cursor (mouse and trackpad only) ---------- */
-.has-cursor, .has-cursor * { cursor: none !important; }
-.cursor { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
-.cursor.is-on { opacity: 1; }
-.cursor-dot, .cursor-ring, .cursor-label, .cursor-xy { position: fixed; left: 0; top: 0; will-change: transform; }
-.cursor-dot {
-  width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px;
-  background:
-    linear-gradient(var(--ink), var(--ink)) center / 15px 1.5px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) center / 1.5px 15px no-repeat;
+/* ---------- Cursor ----------
+   A drawn version of the system arrow: outlined in ink on the page,
+   filled with the accent over anything you can click. Native cursors
+   stay for text, dragging and the 3D viewer. */
+@media (hover: hover) {
+  html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2.5v16.2l4.1-3.9 2.9 6.4 2.7-1.2-2.8-6.3h5.8z' fill='%23ECE8DF' stroke='%2322211D' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
+  a, button, label, summary, [role="button"], .pin, .viewfinder { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2.5v16.2l4.1-3.9 2.9 6.4 2.7-1.2-2.8-6.3h5.8z' fill='%2356697F' stroke='%2322211D' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
+  p, li, h1, h2, h3, dd, td, figcaption { cursor: text; }
+  .compare input[type="range"] { cursor: ew-resize; }
+  .viewer-stage canvas { cursor: grab; }
+  .viewer-stage canvas:active { cursor: grabbing; }
 }
-.cursor-ring { width: 0; height: 0; }
-.cursor-ring::before {
-  content: ""; position: absolute; left: -15px; top: -15px; width: 30px; height: 30px;
-  border: 1.5px solid var(--path); transform: rotate(45deg); box-sizing: border-box;
-  transition: inset .2s var(--ease), left .2s var(--ease), top .2s var(--ease), width .2s var(--ease), height .2s var(--ease), background-color .2s var(--ease), border-radius .2s var(--ease), transform .2s var(--ease);
-}
-.cursor-label {
-  margin: 22px 0 0 18px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: .08em; text-transform: uppercase;
-  background: var(--path); color: #F3F0E8; padding: 3px 6px; white-space: nowrap; opacity: 0; transition: opacity .15s var(--ease);
-}
-.cursor-xy { margin: 14px 0 0 14px; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-3); letter-spacing: .04em; white-space: nowrap; }
-.cursor.is-link .cursor-ring::before { left: -22px; top: -22px; width: 44px; height: 44px; background: rgba(111, 122, 85, .12); }
-.cursor.is-link .cursor-xy, .cursor.has-label .cursor-xy { opacity: 0; }
-.cursor.has-label .cursor-label { opacity: 1; }
-.cursor.has-label .cursor-ring::before { transform: rotate(0deg); border-radius: 50%; left: -26px; top: -26px; width: 52px; height: 52px; }
-.cursor.is-down .cursor-ring::before { left: -10px; top: -10px; width: 20px; height: 20px; background: var(--path); }
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -662,6 +647,3 @@ figure { margin: 0; }
   .site-header, .toc, .hero-actions, .skip { display: none; }
 }
 
-/* The drawn cursor lives outside a full-screen viewer, so give it the normal one there */
-.viewer:fullscreen, .viewer:fullscreen * { cursor: auto !important; }
-.viewer:fullscreen .viewer-stage canvas { cursor: grab !important; }
