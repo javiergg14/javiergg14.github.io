@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Javier Gómez · Level Designer</title>
   <meta name="description" content="Portfolio of Javier Gómez González, level designer. 3D levels, puzzles and camera placement.">
-  <meta name="theme-color" content="#D9D4C9">
+  <meta name="theme-color" content="#CDD1D6">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Javier Gómez · Level Designer">
@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
             
             <defs>
               <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#191917" stroke-width="1" opacity=".35"/>
+                <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".35"/>
               </pattern>
               <mask id="route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="440">
                 <path pathLength="1" d="M62 382 L130 360 L130 195 L200 165 L300 120 L380 95 L455 150 L420 200 L420 290 L400 355 L462 372"/>
@@ -69,7 +69,7 @@
 
             <!-- North arrow -->
             <g transform="translate(500 14)">
-              <path d="M0 0 L6 16 L0 12 L-6 16 Z" fill="#191917"/>
+              <path d="M0 0 L6 16 L0 12 L-6 16 Z" fill="currentColor"/>
               <text class="dim-text" x="0" y="28" text-anchor="middle">N</text>
             </g>
 
@@ -85,9 +85,9 @@
             <g class="wall-thin"><line x1="180" y1="70" x2="168" y2="70"/><line x1="180" y1="80" x2="168" y2="80"/><line x1="180" y1="90" x2="168" y2="90"/><line x1="180" y1="100" x2="168" y2="100"/><line x1="168" y1="66" x2="168" y2="104"/></g>
 
             <!-- Cover in the arena -->
-            <rect x="372" y="140" width="22" height="22" fill="#191917"/>
-            <rect x="440" y="80" width="30" height="14" fill="#191917"/>
-            <rect x="436" y="190" width="14" height="14" fill="#191917"/>
+            <rect x="372" y="140" width="22" height="22" fill="currentColor"/>
+            <rect x="440" y="80" width="30" height="14" fill="currentColor"/>
+            <rect x="436" y="190" width="14" height="14" fill="currentColor"/>
 
             <!-- Shrine altar -->
             <rect class="wall-thin floor-2" x="432" y="336" width="44" height="44"/>
@@ -131,8 +131,8 @@
 
             <!-- Scale bar -->
             <g transform="translate(30 430)">
-              <rect x="0" y="-4" width="40" height="4" fill="#191917"/>
-              <rect x="40" y="-4" width="40" height="4" fill="none" stroke="#191917"/>
+              <rect x="0" y="-4" width="40" height="4" fill="currentColor"/>
+              <rect x="40" y="-4" width="40" height="4" fill="none" stroke="currentColor"/>
               <text class="dim-text" x="88" y="0">0 — 10 M</text>
             </g>
           </svg>
@@ -266,6 +266,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=15" defer></script>
+  <script src="assets/js/main.js?v=16" defer></script>
 </body>
 </html>
